@@ -36,9 +36,16 @@ module.exports = {
       priority: 0.8,
       lastmod: new Date().toISOString(),
     });
+
+    result.push({
+      loc: '/projects',
+      changefreq: 'weekly',
+      priority: 0.9,
+      lastmod: new Date().toISOString(),
+    });
     
     // Add project pages
-    const projectIds = ['1', '2', '3', '4'];
+    const projectIds = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17'];
     projectIds.forEach((id) => {
       result.push({
         loc: `/projects/${id}`,

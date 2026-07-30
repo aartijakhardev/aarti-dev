@@ -1,409 +1,275 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { 
-  FaUsersCog, 
-  FaHospital, 
-  FaCalendarAlt, 
-  FaFileInvoiceDollar, 
-  FaFileSignature,
-  FaChartLine,
-  FaDatabase,
-  FaMobileAlt,
-  FaRocket,
-  FaCheckCircle,
-  FaCode,
-  FaUsers
-} from 'react-icons/fa';
+
+const experienceRows = [
+  {
+    tag: 'AI Platform',
+    tagBg: 'bg-purple-100 text-purple-700',
+    title: 'AI Document Processing Pipeline',
+    description: 'Production SaaS platform with a multi-stage AI pipeline using Claude API. Hybrid architecture where AI extracts structured data and deterministic code validates output — with Hatchet job orchestration and parallel processing.',
+    bullets: [
+      'Claude API with structured output parsing',
+      'Hybrid AI + deterministic validation',
+      'Hatchet job orchestration with Redis',
+      'Parallel partition processing at scale',
+    ],
+    bulletColor: 'bg-violet-600',
+    cardGradient: 'from-violet-600 to-violet-800',
+    statMain: 'Multi-Stage AI',
+    statSub: 'Production AI Pipeline · Claude API',
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="6" r="2.6" fill="#fff" />
+        <circle cx="6" cy="16" r="2.6" fill="#fff" />
+        <circle cx="18" cy="16" r="2.6" fill="#fff" />
+        <path d="M12 8.6 6.3 13.8M12 8.6 17.7 13.8M8 16h8" stroke="#fff" strokeWidth="1.5" />
+      </svg>
+    ),
+  },
+  {
+    tag: 'Enterprise CRM',
+    tagBg: 'bg-blue-100 text-blue-700',
+    title: 'CRM for Lead Management',
+    description: 'Enterprise-grade CRM solutions that increased client conversion rates by 40% through intelligent lead scoring and automated workflows — scalable systems serving businesses across multiple industries.',
+    bullets: [
+      'Smart lead tracking & scoring algorithms',
+      'Automated follow-up sequences',
+      'Visual sales pipeline with drag & drop',
+      'Custom analytics dashboards',
+    ],
+    bulletColor: 'bg-blue-600',
+    cardGradient: 'from-blue-600 to-blue-800',
+    statMain: '40% Increase',
+    statSub: 'In client conversion rates',
+    reversed: true,
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <path d="M4 5h16l-6 7v7l-4-2.4V12L4 5z" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    tag: 'Healthcare SaaS',
+    tagBg: 'bg-green-100 text-green-700',
+    title: 'Healthcare Management System',
+    description: 'A comprehensive healthcare platform serving 500+ caregivers, streamlining operations and reducing administrative overhead by 60% — a complete solution for modern healthcare management.',
+    bullets: [
+      'Intelligent shift scheduling system',
+      'Automated invoicing & payments',
+      'Digital signature workflows',
+      'Real-time staff coordination',
+    ],
+    bulletColor: 'bg-green-600',
+    cardGradient: 'from-green-600 to-green-800',
+    statMain: '500+ Users',
+    statSub: 'Active caregivers on MESH',
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <rect x="10" y="4" width="4" height="16" rx="1.4" fill="#fff" />
+        <rect x="4" y="10" width="16" height="4" rx="1.4" fill="#fff" />
+      </svg>
+    ),
+  },
+];
+
+const skills = [
+  {
+    name: 'AI Pipelines', sub: 'Claude & OpenAI',
+    gradient: 'from-violet-500 to-violet-600',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6" r="2.2" fill="currentColor"/><circle cx="6" cy="16" r="2.2" fill="currentColor"/><circle cx="18" cy="16" r="2.2" fill="currentColor"/><path d="M12 8.2 6.4 14M12 8.2 17.6 14M8 16h8" stroke="currentColor" strokeWidth="1.4"/></svg>,
+  },
+  {
+    name: 'LLM Analytics', sub: 'NL querying',
+    gradient: 'from-orange-500 to-orange-600',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="13" width="3.5" height="7" rx="1" fill="currentColor"/><rect x="10.2" y="9" width="3.5" height="11" rx="1" fill="currentColor"/><rect x="16.4" y="5" width="3.5" height="15" rx="1" fill="currentColor"/></svg>,
+  },
+  {
+    name: 'Database Design', sub: 'Scalable systems',
+    gradient: 'from-pink-500 to-pink-600',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="2.8" stroke="currentColor" strokeWidth="1.5"/><path d="M5 6v12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6" stroke="currentColor" strokeWidth="1.5"/><path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" stroke="currentColor" strokeWidth="1.5"/></svg>,
+  },
+  {
+    name: 'Job Orchestration', sub: 'Hatchet & queues',
+    gradient: 'from-blue-500 to-blue-600',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="5.5" width="16" height="14.5" rx="2" stroke="currentColor" strokeWidth="1.5"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.5"/></svg>,
+  },
+  {
+    name: 'Payment Systems', sub: 'Stripe & gateways',
+    gradient: 'from-green-500 to-green-600',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.5"/><path d="M3 10h18" stroke="currentColor" strokeWidth="1.5"/></svg>,
+  },
+  {
+    name: 'Mobile First', sub: 'Responsive design',
+    gradient: 'from-indigo-500 to-indigo-600',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.4" stroke="currentColor" strokeWidth="1.5"/><path d="M10.5 18h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+  },
+];
+
+const whyPartner = [
+  {
+    title: 'Lightning-Fast Delivery',
+    desc: 'We respect your time. Projects delivered on schedule, every single time, without compromising on quality or attention to detail.',
+    gradient: 'from-primary-400 to-primary-500',
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 3 5 13h5l-1 8 8-10h-5l1-8z" fill="#fff"/></svg>,
+  },
+  {
+    title: 'Uncompromising Quality',
+    desc: 'Clean, scalable, maintainable code backed by rigorous testing. Your platform performs flawlessly from day one and scales as you grow.',
+    gradient: 'from-green-400 to-green-600',
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round"/><path d="M9 12l2 2 4-4" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+  },
+  {
+    title: 'Partnership Beyond Launch',
+    desc: 'Your success is our success. We provide dedicated ongoing support, training, and guidance to ensure you thrive.',
+    gradient: 'from-violet-400 to-violet-600',
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="9" r="2.6" stroke="#fff" strokeWidth="1.6"/><circle cx="16" cy="9" r="2.6" stroke="#fff" strokeWidth="1.6"/><path d="M4 19c0-2.5 1.8-4 4-4s4 1.5 4 4M12 19c0-2.5 1.8-4 4-4s4 1.5 4 4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round"/></svg>,
+  },
+];
 
 export default function Experience() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const experiences = [
-    {
-      icon: <FaUsersCog className="text-4xl" />,
-      title: "CRM for Lead Management",
-      description: "Engineered enterprise-grade CRM solutions that increased client conversion rates by 40% through intelligent lead scoring and automated workflows.",
-      features: ["Smart lead tracking & scoring", "Automated follow-up sequences", "Visual sales pipeline", "Custom analytics dashboards"],
-      color: "from-blue-500 to-blue-600",
-      stats: { metric: "40%", label: "Conversion Increase" }
-    },
-    {
-      icon: <FaHospital className="text-4xl" />,
-      title: "Healthcare Management System",
-      description: "Built comprehensive healthcare platform serving 500+ caregivers, streamlining operations and reducing administrative overhead by 60%.",
-      features: ["Intelligent shift scheduling", "Automated invoicing", "Digital signature workflows", "Real-time staff coordination"],
-      color: "from-green-500 to-green-600",
-      stats: { metric: "500+", label: "Active Users" }
-    },
-  ];
-
-  const achievements = [
-    { icon: <FaRocket />, number: "50+", label: "Projects Delivered", color: "text-blue-600" },
-    { icon: <FaUsers />, number: "30+", label: "Happy Clients", color: "text-green-600" },
-    { icon: <FaCode />, number: "100K+", label: "Lines of Code", color: "text-purple-600" },
-    { icon: <FaCheckCircle />, number: "99%", label: "Client Satisfaction", color: "text-orange-600" },
-  ];
-
-  const skills = [
-    { icon: <FaCalendarAlt />, name: "Shift Scheduling", description: "Smart automation", gradient: "from-blue-500 to-blue-600" },
-    { icon: <FaFileInvoiceDollar />, name: "Payment Systems", description: "Secure processing", gradient: "from-green-500 to-green-600" },
-    { icon: <FaFileSignature />, name: "Digital Forms", description: "E-signature ready", gradient: "from-purple-500 to-purple-600" },
-    { icon: <FaChartLine />, name: "Analytics", description: "Real-time insights", gradient: "from-orange-500 to-orange-600" },
-    { icon: <FaDatabase />, name: "Database Design", description: "Scalable systems", gradient: "from-pink-500 to-pink-600" },
-    { icon: <FaMobileAlt />, name: "Mobile First", description: "Responsive design", gradient: "from-indigo-500 to-indigo-600" },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
-  };
-
   return (
-    <section id="experience" ref={ref} className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-100 rounded-full filter blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-100 rounded-full filter blur-3xl opacity-20 translate-x-1/2 translate-y-1/2"></div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      id="experience"
+      className="relative overflow-hidden"
+      style={{ background: 'linear-gradient(180deg, #ffffff, #f6f9fc)', padding: '70px 24px 110px' }}
+    >
+      <div className="absolute top-[6%] -left-[6%] w-[420px] h-[420px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(56,189,248,.10), transparent 62%)' }} />
+
+      <div className="max-w-[1180px] mx-auto relative">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="text-center max-w-[720px] mx-auto mb-[66px]"
         >
-          <span className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+          <span className="inline-block bg-primary-100 text-primary-700 text-xs font-bold tracking-[.06em] uppercase px-4 py-[7px] rounded-full mb-5">
             Real-World Experience
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="font-heading font-bold tracking-[-0.025em] leading-[1.05] mb-[18px]" style={{ fontSize: 'clamp(30px, 4.4vw, 52px)' }}>
             Proven Track Record of Success
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            From enterprise CRM systems to healthcare platforms, we&apos;ve delivered solutions that drive real business results.
+          <p className="text-lg text-slate-500 leading-relaxed">
+            From AI document processing pipelines to healthcare SaaS platforms, we&apos;ve delivered solutions that drive real business results.
           </p>
         </motion.div>
 
-        {/* Achievement Stats */}
-        {/* <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
-        >
-          {achievements.map((achievement, index) => (
+        {/* Experience Rows */}
+        <div className="flex flex-col gap-[22px] mb-[90px]">
+          {experienceRows.map((row, i) => (
             <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{ scale: 1.05, y: -5 }}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all border border-gray-100 text-center"
+              key={row.title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, delay: i * 0.1 }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white border border-[#e9eef4] rounded-3xl shadow-[0_24px_50px_-34px_rgba(15,23,42,0.28)]"
+              style={{ padding: 'clamp(24px, 3vw, 40px)' }}
             >
-              <div className={`${achievement.color} text-4xl mb-3 flex justify-center`}>
-                {achievement.icon}
+              {/* Gradient Card */}
+              <div className={`${row.reversed ? 'md:order-2' : ''} relative p-[34px] rounded-[20px] bg-gradient-to-br ${row.cardGradient} text-white overflow-hidden min-h-[200px] flex flex-col justify-between`}>
+                <div className="absolute -top-10 -right-10 w-[180px] h-[180px] rounded-full bg-white/[.12]" />
+                <div className="w-14 h-14 rounded-[14px] bg-white/[.16] flex items-center justify-center relative">
+                  {row.icon}
+                </div>
+                <div className="relative">
+                  <div className="font-heading text-[28px] font-bold">{row.statMain}</div>
+                  <div className="text-sm opacity-85 mt-0.5">{row.statSub}</div>
+                </div>
               </div>
-              <div className="text-3xl font-bold text-gray-900 mb-1">{achievement.number}</div>
-              <div className="text-sm text-gray-600">{achievement.label}</div>
+
+              {/* Content */}
+              <div className={row.reversed ? 'md:order-1' : ''}>
+                <span className={`inline-block ${row.tagBg} text-xs font-bold px-3 py-[5px] rounded-full mb-3.5`}>
+                  {row.tag}
+                </span>
+                <h3 className="font-heading font-bold tracking-[-0.02em] mb-3.5" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)' }}>
+                  {row.title}
+                </h3>
+                <p className="text-[15.5px] leading-relaxed text-slate-500 mb-5">{row.description}</p>
+                <div className="grid gap-[11px]">
+                  {row.bullets.map((b) => (
+                    <div key={b} className="flex items-center gap-3">
+                      <span className={`w-[7px] h-[7px] rounded-full ${row.bulletColor} flex-none`} />
+                      <span className="text-[14.5px] text-slate-700">{b}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           ))}
-        </motion.div> */}
-
-        {/* Main Experience Cards */}
-    <div className="mb-20 space-y-16">
-          {/* CRM Experience - Left Image Style */}
-          <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid md:grid-cols-2 gap-12 items-center"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl transform rotate-3"></div>
-              <div className="relative bg-white rounded-2xl p-8 shadow-xl">
-                <FaUsersCog className="text-6xl text-blue-600 mb-4" />
-                <div className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                  40% Conversion Increase
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-4">CRM for Lead Management</h3>
-              <p className="text-gray-600 mb-6 leading-relaxed">
-                Engineered enterprise-grade CRM solutions that increased client conversion rates by 40% through intelligent lead scoring and automated workflows. Serving businesses across multiple industries with scalable, robust systems.
-              </p>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                  <span className="text-gray-700">Smart lead tracking & scoring algorithms</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                  <span className="text-gray-700">Automated follow-up sequences</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                  <span className="text-gray-700">Visual sales pipeline with drag-drop</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                  <span className="text-gray-700">Custom analytics dashboards</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Healthcare Experience - Right Image Style */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="grid md:grid-cols-2 gap-12 items-center"
-          >
-            <div className="order-2 md:order-1">
-              <h3 className="text-3xl font-bold text-gray-900 mb-4">Healthcare Management System</h3>
-              <p className="text-gray-600 mb-6 leading-relaxed">
-                Built comprehensive healthcare platform serving 500+ caregivers, streamlining operations and reducing administrative overhead by 60%. A complete solution for modern healthcare management.
-              </p>
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                  <span className="text-gray-700">Intelligent shift scheduling system</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                  <span className="text-gray-700">Automated invoicing & payments</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                  <span className="text-gray-700">Digital signature workflows</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                  <span className="text-gray-700">Real-time staff coordination</span>
-                </div>
-              </div>
-            </div>
-            <div className="relative order-1 md:order-2">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl transform -rotate-3"></div>
-              <div className="relative bg-white rounded-2xl p-8 shadow-xl">
-                <FaHospital className="text-6xl text-green-600 mb-4" />
-                <div className="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                  500+ Active Users
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
 
         {/* Skills Grid */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="mb-16"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-[38px]"
         >
-          <div className="text-center mb-10">
-            <h3 className="text-3xl font-bold text-gray-900 mb-2">
-              Technical Expertise
-            </h3>
-            <p className="text-gray-600">Technologies and skills we master to deliver exceptional results</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {skills.map((skill, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                whileHover={{ scale: 1.08, rotate: 2 }}
-                className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all border border-gray-100 text-center group cursor-pointer"
-              >
-                <div className={`bg-gradient-to-r ${skill.gradient} text-white text-3xl mb-3 flex justify-center w-12 h-12 rounded-lg items-center mx-auto group-hover:scale-110 transition-transform`}>
-                  {skill.icon}
-                </div>
-                <h4 className="font-semibold text-gray-900 mb-1 text-sm">{skill.name}</h4>
-                <p className="text-xs text-gray-600">{skill.description}</p>
-              </motion.div>
-            ))}
-          </div>
+          <h3 className="font-heading font-bold tracking-[-0.02em] mb-2.5" style={{ fontSize: 'clamp(24px, 3vw, 34px)' }}>
+            Technical Expertise
+          </h3>
+          <p className="text-base text-slate-500">Technologies and skills we master to deliver exceptional results</p>
         </motion.div>
 
-        {/* Why Choose Us Section - Elegant Timeline Design */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="relative"
-        >
-          {/* Section Header with Gradient */}
-          <div className="text-center mb-16 relative">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-[100px]">
+          {skills.map((skill, i) => (
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="inline-block mb-4"
-            >
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-600 blur-lg opacity-30 rounded-full"></div>
-                <h3 className="relative text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent px-8">
-                  Why Partner With Us?
-                </h3>
-              </div>
-            </motion.div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Excellence isn&apos;t just a promise—it&apos;s our commitment to every project
-            </p>
-          </div>
-
-          {/* Flowing Timeline Layout */}
-          <div className="relative max-w-6xl mx-auto">
-            {/* Decorative Background Elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div className="absolute top-0 left-1/4 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-              <div className="absolute top-0 right-1/4 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-              <div className="absolute -bottom-8 left-1/3 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
-            </div>
-
-            {/* Promise Items in Staggered Layout */}
-            <div className="relative space-y-8">
-              {[
-                {
-                  icon: "⚡",
-                  title: "Lightning-Fast Delivery",
-                  description: "We respect your time as much as you do. Projects delivered on schedule, every single time, without compromising on quality or attention to detail.",
-                  gradient: "from-blue-500 to-cyan-500",
-                  delay: 0.6,
-                  position: "left"
-                },
-                {
-                  icon: "🛡️",
-                  title: "Uncompromising Quality",
-                  description: "Clean, scalable, maintainable code backed by rigorous testing. Your website will perform flawlessly from day one and scale beautifully as you grow.",
-                  gradient: "from-green-500 to-emerald-500",
-                  delay: 0.7,
-                  position: "right"
-                },
-                {
-                  icon: "🤝",
-                  title: "Partnership Beyond Launch",
-                  description: "Your success is our success. We provide dedicated ongoing support, training, and guidance to ensure you thrive in the digital landscape.",
-                  gradient: "from-purple-500 to-pink-500",
-                  delay: 0.8,
-                  position: "left"
-                }
-              ].map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: item.position === 'left' ? -50 : 50 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: item.position === 'left' ? -50 : 50 }}
-                  transition={{ duration: 0.6, delay: item.delay }}
-                  className={`flex items-start gap-6 ${item.position === 'right' ? 'md:flex-row-reverse md:text-right' : ''}`}
-                >
-                  {/* Icon with Glassmorphism */}
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="relative flex-shrink-0 group"
-                  >
-                    <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity`}></div>
-                    <div className={`relative w-20 h-20 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center text-4xl shadow-2xl backdrop-blur-sm`}>
-                      {item.icon}
-                    </div>
-                    {/* Pulse effect */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} rounded-2xl animate-ping opacity-20`}></div>
-                  </motion.div>
-
-                  {/* Content with Glass Effect */}
-                  <motion.div
-                    whileHover={{ y: -5 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex-1 group"
-                  >
-                    <div className="relative overflow-hidden rounded-2xl bg-white/80 backdrop-blur-sm border border-gray-200/50 p-8 shadow-lg hover:shadow-2xl transition-all duration-300">
-                      {/* Gradient overlay on hover */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
-                      
-                      <div className="relative z-10">
-                        <h4 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-gray-900 group-hover:to-gray-700 transition-all duration-300">
-                          {item.title}
-                        </h4>
-                        <p className="text-gray-600 leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      {/* Decorative corner element */}
-                      <div className={`absolute -top-1 -right-1 w-20 h-20 bg-gradient-to-br ${item.gradient} opacity-10 rounded-full blur-2xl`}></div>
-                    </div>
-                  </motion.div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Bottom Quote Section with Elegant Design */}
-            <motion.div
+              key={skill.name}
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.6, delay: 1.0 }}
-              className="mt-16 relative"
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              className="bg-white border border-[#e9eef4] rounded-2xl p-6 text-center hover:-translate-y-1.5 hover:shadow-[0_20px_36px_-24px_rgba(15,23,42,0.4)] hover:border-[#d7e6f5] transition-all duration-200"
             >
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-12 text-center">
-                {/* Animated background elements */}
-                <div className="absolute inset-0 overflow-hidden">
-                  <motion.div
-                    animate={{ 
-                      scale: [1, 1.2, 1],
-                      rotate: [0, 90, 0]
-                    }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary-500 rounded-full filter blur-3xl opacity-10"
-                  ></motion.div>
-                  <motion.div
-                    animate={{ 
-                      scale: [1.2, 1, 1.2],
-                      rotate: [90, 0, 90]
-                    }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                    className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500 rounded-full filter blur-3xl opacity-10"
-                  ></motion.div>
-                </div>
-
-                {/* Content */}
-                <div className="relative z-10">
-                  <motion.div
-                    animate={{ rotate: [0, 5, 0, -5, 0] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                    className="inline-block text-6xl mb-6"
-                  >
-                    ✨
-                  </motion.div>
-                  <blockquote className="text-2xl md:text-3xl font-light text-white mb-4 italic">
-                    &ldquo;Your vision, our expertise—together we create digital experiences that matter.&rdquo;
-                  </blockquote>
-                  <div className="inline-block px-6 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-                    <p className="text-primary-300 font-semibold">Excellence in Every Line of Code</p>
-                  </div>
-                </div>
+              <div className={`w-[46px] h-[46px] rounded-xl mx-auto mb-3 bg-gradient-to-br ${skill.gradient} text-white flex items-center justify-center`}>
+                {skill.icon}
               </div>
+              <div className="font-bold text-[15px] text-slate-900">{skill.name}</div>
+              <div className="text-[12.5px] text-slate-400 mt-[3px]">{skill.sub}</div>
             </motion.div>
-          </div>
+          ))}
+        </div>
+
+        {/* Why Partner With Us */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-12"
+        >
+          <h3
+            className="font-heading font-bold tracking-[-0.025em] bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent mb-3"
+            style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}
+          >
+            Why Partner With Us?
+          </h3>
+          <p className="text-lg text-slate-500">Excellence isn&apos;t just a promise — it&apos;s our commitment to every project</p>
         </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px]">
+          {whyPartner.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="bg-white border border-[#e9eef4] rounded-[20px] p-8 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-28px_rgba(15,23,42,0.4)] transition-all duration-200"
+            >
+              <div className={`w-[52px] h-[52px] rounded-[14px] bg-gradient-to-br ${item.gradient} flex items-center justify-center mb-[18px]`}>
+                {item.icon}
+              </div>
+              <h4 className="font-heading text-xl font-bold mb-2.5">{item.title}</h4>
+              <p className="text-[15px] leading-relaxed text-slate-500">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

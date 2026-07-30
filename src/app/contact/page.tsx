@@ -2,11 +2,11 @@ import ContactForm from "@/components/ContactForm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Get Your Website Built",
-  description: "Get in touch to discuss your website project. Affordable web development solutions for schools, businesses, and healthcare organizations. Free consultation available.",
+  title: "Contact Serviwo | AI & Full Stack Development",
+  description: "Get in touch to discuss your AI pipeline, SaaS platform, or enterprise web application project. Free consultation for AI document processing, LLM integration, CRM, and healthcare platforms.",
   openGraph: {
-    title: "Contact Us | Get Your Website Built",
-    description: "Get in touch to discuss your website project. Affordable web development solutions for schools, businesses, and healthcare organizations. Free consultation available.",
+    title: "Contact Serviwo | AI & Full Stack Development",
+    description: "Get in touch to discuss your AI pipeline, SaaS platform, or enterprise web application project. Free consultation available.",
     url: "https://serviwo.com/contact",
     type: "website",
     images: [
@@ -14,14 +14,14 @@ export const metadata: Metadata = {
         url: "https://serviwo.com/serviwo.png",
         width: 1200,
         height: 630,
-        alt: "Contact Serviwo for Web Development",
+        alt: "Contact Serviwo - AI & Full Stack Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | Get Your Website Built",
-    description: "Get in touch to discuss your website project. Affordable web development solutions for schools, businesses, and healthcare organizations.",
+    title: "Contact Serviwo | AI & Full Stack Development",
+    description: "Discuss your AI pipeline, SaaS platform, or enterprise web application project with our team.",
     images: ["https://serviwo.com/serviwo.png"],
   },
   alternates: {

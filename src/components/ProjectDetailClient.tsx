@@ -2,9 +2,8 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
-import { 
-  FaCheck, 
+import {
+  FaCheck,
   FaArrowLeft,
   FaExternalLinkAlt,
   FaUser,
@@ -14,6 +13,7 @@ import {
   FaDesktop,
 } from 'react-icons/fa';
 import { Project } from '@/data/projectsData';
+import ProjectCover from './ProjectCover';
 
 const roleIcons = {
   "Admin Dashboard": <FaUser className="text-red-500" />,
@@ -90,14 +90,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
               className="order-1 lg:order-2"
             >
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                <ProjectCover image={project.image} title={project.title} category={project.category} className="h-[300px] lg:h-[360px]" />
               </div>
             </motion.div>
           </div>

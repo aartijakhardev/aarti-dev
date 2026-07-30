@@ -1,15 +1,20 @@
 import Hero from "@/components/Hero";
+import TrustStats from "@/components/TrustStats";
 import Experience from "@/components/Experience";
+import TechStack from "@/components/TechStack";
 import Services from "@/components/Services";
+import Process from "@/components/Process";
+import Testimonials from "@/components/Testimonials";
+import AboutUs from "@/components/AboutUs";
 import CTA from "@/components/CTA";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Professional Web Development Services | Custom Websites",
-  description: "Expert web developer offering custom websites, CRM solutions, school management systems, healthcare applications, and restaurant platforms. Affordable pricing starting from ₹5,000.",
+  title: "AI & Full Stack Development Agency | Serviwo",
+  description: "Software development agency building AI document processing pipelines, LLM-powered analytics, enterprise CRM, healthcare SaaS, and scalable web platforms. Claude API, OpenAI, Next.js, React, Node.js. 17 production projects delivered.",
   openGraph: {
-    title: "Professional Web Development Services | Custom Websites",
-    description: "Expert web developer offering custom websites, CRM solutions, school management systems, healthcare applications, and restaurant platforms. Affordable pricing starting from ₹5,000.",
+    title: "AI & Full Stack Development Agency | Serviwo",
+    description: "Software development agency building AI document processing pipelines, LLM-powered analytics, enterprise CRM, healthcare SaaS, and scalable web platforms. 17 production projects delivered.",
     url: "https://serviwo.com",
     type: "website",
     images: [
@@ -17,14 +22,14 @@ export const metadata: Metadata = {
         url: "https://serviwo.com/serviwo.png",
         width: 1200,
         height: 630,
-        alt: "Serviwo Web Development Services",
+        alt: "Serviwo - AI & Full Stack Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Professional Web Development Services | Custom Websites",
-    description: "Expert web developer offering custom websites, CRM solutions, school management systems, healthcare applications, and restaurant platforms.",
+    title: "AI & Full Stack Development Agency | Serviwo",
+    description: "Building AI document processing pipelines, LLM-powered analytics, enterprise CRM, healthcare SaaS, and scalable web platforms.",
     images: ["https://serviwo.com/serviwo.png"],
   },
   alternates: {
@@ -32,12 +37,81 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Serviwo",
+  url: "https://serviwo.com",
+  logo: "https://serviwo.com/serviwo.png",
+  description:
+    "Software development agency specializing in AI document processing pipelines, LLM integrations, enterprise CRM, healthcare SaaS, and full stack web platforms.",
+  sameAs: [
+    "https://github.com/aartiJakhar",
+    "https://github.com/kavijakhar",
+  ],
+  knowsAbout: [
+    "AI Document Processing",
+    "Claude API Integration",
+    "OpenAI Integration",
+    "Full Stack Development",
+    "Enterprise CRM",
+    "Healthcare SaaS",
+    "Next.js",
+    "React",
+    "Node.js",
+    "NestJS",
+    "TypeScript",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Software Development Services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "AI & LLM Pipeline Development",
+          description:
+            "Production AI pipelines with Claude API, OpenAI, and Azure OpenAI for document processing, natural language analytics, and structured data extraction.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Full Stack Web Application Development",
+          description:
+            "End-to-end web applications with Next.js, React, Node.js, NestJS, and cloud infrastructure.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Enterprise SaaS Development",
+          description:
+            "Multi-tenant SaaS platforms with CRM, healthcare shift management, and billing systems.",
+        },
+      },
+    ],
+  },
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Hero />
+      <TrustStats />
       <Experience />
+      <TechStack />
       <Services />
+      <Process />
+      <Testimonials />
+      <AboutUs />
       <CTA />
     </>
   );

@@ -1,29 +1,53 @@
 import type { Metadata } from "next";
+import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
 const siteUrl = "https://serviwo.com";
-const siteName = "Serviwo - Web Development Services";
-const siteDescription = "Professional web development services specializing in CRM solutions, healthcare applications, and custom websites for schools and businesses.";
+const siteName = "Serviwo - AI & Full Stack Development Agency";
+const siteDescription = "Software development agency specializing in AI document processing pipelines, LLM integrations (Claude API, OpenAI), enterprise CRM, healthcare SaaS, and full stack web platforms. 17 production projects delivered using Next.js, React, Node.js, NestJS, and cloud infrastructure.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Web Developer | Full Stack Developer Portfolio",
+    default: "Serviwo | AI & Full Stack Development Agency",
     template: "%s | Serviwo"
   },
   description: siteDescription,
   keywords: [
-    "web developer",
+    "AI development agency",
+    "AI document processing pipeline",
+    "Claude API integration",
+    "OpenAI developer",
+    "LLM application development",
     "full stack developer",
-    "CRM development",
-    "healthcare websites",
-    "school websites India",
-    "custom web applications",
     "Next.js developer",
     "React developer",
-    "TypeScript developer"
+    "Node.js developer",
+    "NestJS developer",
+    "TypeScript developer",
+    "CRM development",
+    "healthcare SaaS",
+    "enterprise web applications",
+    "SaaS development",
+    "multi-tenant SaaS",
+    "custom web applications",
+    "Hatchet job orchestration",
+    "Supabase developer",
+    "AI pipeline development"
   ],
   authors: [{ name: "Serviwo" }],
   creator: "Serviwo",
@@ -42,7 +66,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Web Developer | Full Stack Developer Portfolio",
+    title: "Serviwo | AI & Full Stack Development Agency",
     description: siteDescription,
     siteName: siteName,
     images: [
@@ -50,13 +74,13 @@ export const metadata: Metadata = {
         url: `${siteUrl}/serviwo.png`,
         width: 1200,
         height: 630,
-        alt: "Serviwo - Professional Web Development Services",
+        alt: "Serviwo - AI & Full Stack Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Developer | Full Stack Developer Portfolio",
+    title: "Serviwo | AI & Full Stack Development Agency",
     description: siteDescription,
     images: [`${siteUrl}/serviwo.png`],
     creator: "@serviwo",
@@ -72,12 +96,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    // Add your verification tokens here when you get them
-    // google: "your-google-verification-code",
-    // yandex: "your-yandex-verification-code",
-    // bing: "your-bing-verification-code",
-  },
 };
 
 export default function RootLayout({
@@ -86,8 +104,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="en" className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}>
+      <body className="font-body antialiased">
         <Navbar />
         <main className="min-h-screen">
           {children}
@@ -97,4 +115,3 @@ export default function RootLayout({
     </html>
   );
 }
-
