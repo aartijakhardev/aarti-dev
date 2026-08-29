@@ -5,6 +5,7 @@ export const projectsData = [
     category: "AI Platform",
     description: "Production SaaS platform that processes large documents through a multi-stage AI pipeline using Claude API. Hybrid architecture where AI extracts structured data and deterministic code validates output. Built with Hatchet job orchestration, parallel processing, and comprehensive error recovery.",
     image: "/serviwo.png",
+    visual: "pipeline",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["Claude API", "OpenRouter", "Hatchet", "Supabase", "Node.js", "TypeScript", "Next.js", "Redis", "Docker"],
@@ -51,10 +52,6 @@ export const projectsData = [
       processing: "Parallel",
       architecture: "Hybrid AI+Code"
     },
-    testimonial: {
-      text: "The hybrid AI pipeline processes our documents with remarkable accuracy. The combination of AI extraction with deterministic validation gives us confidence in the output quality.",
-      author: "Platform Client"
-    },
     keyHighlights: [
       "Production AI pipeline processing real documents at scale",
       "Claude API integration with structured output parsing",
@@ -72,6 +69,7 @@ export const projectsData = [
     category: "AI Platform",
     description: "AI-powered platform where users query thousands of records in plain English and receive accurate, structured responses in real time. Full natural language understanding, intelligent data retrieval, context-aware response formatting, and interactive result visualization.",
     image: "/serviwo.png",
+    visual: "nlquery",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["OpenAI", "Azure OpenAI", "React", "Node.js", "PostgreSQL", "Python"],
@@ -111,10 +109,6 @@ export const projectsData = [
       response: "Real-Time",
       accuracy: "High Precision"
     },
-    testimonial: {
-      text: "Being able to query our data in plain English transformed how our team makes decisions. No more waiting for custom reports.",
-      author: "Analytics Platform User"
-    },
     keyHighlights: [
       "Natural language query processing with AI",
       "OpenAI and Azure OpenAI integration",
@@ -130,6 +124,7 @@ export const projectsData = [
     category: "AI Platform",
     description: "Intelligent analytics platform that processes financial data through AI, generates personalized insights, and presents interactive dashboards with data visualizations. Users query financial records using natural language and receive structured, actionable reports.",
     image: "/serviwo.png",
+    visual: "analytics",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["Azure OpenAI", "React", "Node.js", "PostgreSQL", "Tailwind CSS", "Recharts"],
@@ -167,10 +162,6 @@ export const projectsData = [
       visualization: "Interactive",
       queries: "Natural Language"
     },
-    testimonial: {
-      text: "The AI-powered analytics dashboard gives us financial insights we never had before. Querying our data in plain English saves hours every week.",
-      author: "Finance Team Lead"
-    },
     keyHighlights: [
       "Azure OpenAI integration for financial analytics",
       "Natural language querying of financial records",
@@ -185,6 +176,7 @@ export const projectsData = [
     category: "Healthcare SaaS",
     description: "Multi-tenant SaaS platform for healthcare agencies to manage caregiver shifts end-to-end. Role-based access control across companies, facilities, and agencies. Shift reconciliation engine, custom billing logic per company, and real-time punch-in/out with hardware integration. Serving 500+ active caregivers.",
     image: "/serviwo.png",
+    visual: "roster",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["Next.js", "Node.js", "NestJS", "MongoDB", "WebSockets", "TypeScript"],
@@ -227,20 +219,16 @@ export const projectsData = [
     ],
     stats: {
       caregivers: "500+ Active",
-      efficiency: "60% Less Admin",
+      efficiency: "Automated Ops",
       architecture: "Multi-Tenant",
       realtime: "Live Updates"
-    },
-    testimonial: {
-      text: "MESH transformed how we manage caregiver shifts. The reconciliation engine alone saved us hours of manual work every week, and the real-time updates keep everyone coordinated.",
-      author: "Healthcare Agency Manager"
     },
     keyHighlights: [
       "Serving 500+ active caregivers across multiple agencies",
       "Multi-tenant SaaS with RBAC across companies and facilities",
       "Shift reconciliation engine for complex billing rules",
       "Real-time punch-in/out with hardware integration",
-      "60% reduction in administrative overhead",
+      "Replaces manual scheduling and invoicing",
       "NestJS + MongoDB + WebSockets architecture"
     ]
   },
@@ -250,6 +238,7 @@ export const projectsData = [
     category: "SaaS Platform",
     description: "Secure document management and eSignature platform with end-to-end encryption and full audit trails. Multi-step signing lifecycle from draft to archive, webhook-based status updates, and role-based document access control with signer verification.",
     image: "/serviwo.png",
+    visual: "signature",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["Next.js", "Node.js", "MongoDB", "Express", "TypeScript", "Webhooks"],
@@ -287,10 +276,6 @@ export const projectsData = [
       audit: "Full Audit Trail",
       signing: "Multi-Signer"
     },
-    testimonial: {
-      text: "SwellSign streamlined our document workflows completely. The audit trails and encryption give us the compliance confidence we need.",
-      author: "Operations Director"
-    },
     keyHighlights: [
       "PandaDoc-style document management platform",
       "End-to-end encryption with full audit trails",
@@ -303,8 +288,9 @@ export const projectsData = [
     id: "6",
     title: "Enterprise CRM System",
     category: "Enterprise Solution",
-    description: "Comprehensive CRM with multi-account management, role-based company switching, visual sales pipeline, dynamic conditional forms, automated lead assignment, and custom analytics dashboards. Improved client conversion rates by 40% with data-driven sales insights.",
+    description: "Comprehensive CRM with multi-account management, role-based company switching, visual sales pipeline, dynamic conditional forms, automated lead assignment, and custom analytics dashboards. Built for data-driven sales insight across multiple business units.",
     image: "/serviwo.png",
+    visual: "kanban",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["React", "Node.js", "MongoDB", "Express", "Microservices", "Redux"],
@@ -337,17 +323,13 @@ export const projectsData = [
       "MongoDB with optimized query patterns"
     ],
     stats: {
-      conversion: "40% Increase",
+      conversion: "Automated",
       accounts: "Multi-Account",
       pipeline: "Visual Pipeline",
       automation: "Lead Auto-Assign"
     },
-    testimonial: {
-      text: "Our conversion rate improved by 40% after implementing this CRM. The automated lead assignment and visual pipeline changed how our sales team operates.",
-      author: "Sales Director"
-    },
     keyHighlights: [
-      "40% improvement in client conversion rates",
+      "Automated lead assignment and scoring",
       "Multi-account management with company switching",
       "Visual sales pipeline with drag-and-drop",
       "Automated lead assignment with dynamic rules",
@@ -361,6 +343,7 @@ export const projectsData = [
     category: "SaaS Platform",
     description: "Data-driven analytical dashboards built on thousands of industry reports. Configurable widget layouts with drag-and-drop, dynamic reporting, real-time data integration from multiple sources, and microservice architecture optimized for high-volume data processing.",
     image: "/serviwo.png",
+    visual: "widgets",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["React", "Next.js", "Node.js", "NestJS", "MongoDB", "Microservices"],
@@ -398,10 +381,6 @@ export const projectsData = [
       data: "Real-Time",
       architecture: "Microservices"
     },
-    testimonial: {
-      text: "The configurable dashboards let our research team build exactly the views they need. The real-time data integration keeps our analysis current.",
-      author: "Research Director"
-    },
     keyHighlights: [
       "Configurable dashboard with drag-and-drop widgets",
       "Built on thousands of industry reports",
@@ -416,6 +395,7 @@ export const projectsData = [
     category: "SaaS Platform",
     description: "Multi-tenant SaaS for retail shops with full inventory management, billing and POS system supporting tax invoices, cash memos and estimates. GST calculations, customer credit tracking, role-based access control, bulk CSV import, and admin portal with subscription management. 40+ API endpoints, 32 UI components.",
     image: "/serviwo.png",
+    visual: "receipt",
     demoUrl: "https://stock-management-frontend-dusky.vercel.app/",
     githubUrl: "#",
     technologies: ["React 19", "Node.js", "Express", "MongoDB", "TypeScript", "Tailwind CSS"],
@@ -456,10 +436,6 @@ export const projectsData = [
       billTypes: "3 Types",
       modules: "12 RBAC"
     },
-    testimonial: {
-      text: "The POS system handles everything our shop needs. GST calculations, credit tracking, and the bulk import saved us days of manual data entry.",
-      author: "Retail Shop Owner"
-    },
     keyHighlights: [
       "Multi-tenant SaaS with subscription management",
       "Full POS with 3 bill types and GST calculations",
@@ -475,6 +451,7 @@ export const projectsData = [
     category: "Enterprise Solution",
     description: "Real-time chat and collaboration platform with SSO for secure company-only access. Screen sharing, full audio and video calling capabilities using WebRTC, typing indicators, message threading, and file sharing with preview support.",
     image: "/serviwo.png",
+    visual: "call",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["Next.js", "Socket.IO", "Node.js", "MongoDB", "WebRTC"],
@@ -512,10 +489,6 @@ export const projectsData = [
       sharing: "Screen Share",
       auth: "SSO Secured"
     },
-    testimonial: {
-      text: "The platform replaced three separate tools for our team. Real-time chat, video calls, and file sharing all in one secure environment.",
-      author: "Engineering Manager"
-    },
     keyHighlights: [
       "Real-time messaging with Socket.IO",
       "Audio/video calling via WebRTC",
@@ -530,6 +503,7 @@ export const projectsData = [
     category: "Enterprise Solution",
     description: "Financial tracking platform with client portal, MMP dashboard, and admin CRM. Asset tracking, loan management, automated PDF report generation, SMS notification integration, and multi-level user access for financial advisors and their clients.",
     image: "/serviwo.png",
+    visual: "finance",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["Next.js", "MongoDB", "GCP", "Payment Gateway", "PDF Generation"],
@@ -567,10 +541,6 @@ export const projectsData = [
       notifications: "SMS Alerts",
       access: "Multi-Level"
     },
-    testimonial: {
-      text: "FinTrack gives our advisors and clients complete visibility into financial portfolios. The automated reports save hours of manual work.",
-      author: "Financial Advisor"
-    },
     keyHighlights: [
       "Client portal with financial overview dashboards",
       "Asset tracking and loan management",
@@ -585,6 +555,7 @@ export const projectsData = [
     category: "Enterprise Solution",
     description: "Enterprise survey management system with centralized admin control, granular role-based user access, and quarter-based performance tracking across multiple business units. Comprehensive reporting with exportable data and trend analysis.",
     image: "/serviwo.png",
+    visual: "survey",
     demoUrl: "#",
     githubUrl: "#",
     technologies: ["React", "Node.js", "MongoDB", "Express", "JWT", "GCP"],
@@ -615,10 +586,6 @@ export const projectsData = [
       reporting: "Comprehensive",
       deployment: "GCP"
     },
-    testimonial: {
-      text: "The quarter-based tracking transformed how we measure performance across our business units. The reporting capabilities are exactly what we needed.",
-      author: "Business Operations Lead"
-    },
     keyHighlights: [
       "Enterprise survey management system",
       "Quarter-based performance tracking",
@@ -633,6 +600,7 @@ export const projectsData = [
     category: "Educational Platform",
     description: "Comprehensive school management platform with 20+ pages covering complete academic administration, multi-role dashboards, and real-time analytics.",
     image: "/edu-vue-demo.png",
+    visual: "attendance",
     demoUrl: "https://edu-vue-demo.vercel.app/",
     githubUrl: "#",
     technologies: ["React 18", "TypeScript", "Tailwind CSS", "Vite", "Recharts"],
@@ -674,11 +642,7 @@ export const projectsData = [
       pages: "20+ Pages",
       userRoles: "4 Roles",
       students: "500+ Students",
-      satisfaction: "98%"
-    },
-    testimonial: {
-      text: "EduManage transformed our school administration completely. The multi-role system and real-time analytics have increased our efficiency by 60%.",
-      author: "Principal, Modern Academy"
+      roles: "4 User Roles"
     },
     keyHighlights: [
       "20+ pages covering complete school administration",
@@ -694,6 +658,7 @@ export const projectsData = [
     category: "School Landing Page",
     description: "Professional school landing page built with Next.js showcasing programs, achievements, and community engagement for Sunrise Education Academy in Losal, Sikar.",
     image: "/Sunrise-Education-Academy-Losal-Sikar.png",
+    visual: "website",
     demoUrl: "https://www.sunriselosal.com/",
     githubUrl: "#",
     technologies: ["Next.js", "React", "Tailwind CSS", "JavaScript"],
@@ -730,10 +695,6 @@ export const projectsData = [
       programs: "10+ Programs",
       experience: "25+ Years"
     },
-    testimonial: {
-      text: "The website perfectly represents our school's values. Parents love the clean design and easy access to information.",
-      author: "Sunrise Education Academy"
-    },
     keyHighlights: [
       "Professional school website with Next.js",
       "Interactive gallery with categorized photos",
@@ -748,6 +709,7 @@ export const projectsData = [
     category: "Subscription Platform",
     description: "Subscription-based restaurant deals platform connecting diners with exclusive offers. Features Stripe payments, restaurant partnerships, and deal redemption system.",
     image: "/Eatinout.png",
+    visual: "deals",
     demoUrl: "https://www.eatinout.co.uk/",
     githubUrl: "#",
     technologies: ["React", "Next.js", "Stripe", "Node.js", "MongoDB"],
@@ -787,11 +749,7 @@ export const projectsData = [
       subscription: "£4.99/month",
       savings: "Up to 50%",
       restaurants: "100+ Partners",
-      satisfaction: "95%"
-    },
-    testimonial: {
-      text: "Eatinout has transformed how we dine out! The subscription pays for itself with just one meal.",
-      author: "Platform User"
+      model: "Subscription"
     },
     keyHighlights: [
       "Stripe subscription billing integration",
@@ -807,6 +765,7 @@ export const projectsData = [
     category: "E-Commerce",
     description: "Premium Ayurvedic skincare e-commerce store with structured product layouts, SEO-optimized pages, and conversion-driven UI. Reusable component architecture, mobile-first responsive design, and optimized product discovery.",
     image: "/serviwo.png",
+    visual: "storefront",
     demoUrl: "https://www.vedariya.com/",
     githubUrl: "#",
     technologies: ["Next.js", "MongoDB", "Tailwind CSS", "Vercel", "SEO"],
@@ -837,10 +796,6 @@ export const projectsData = [
       mobile: "Mobile-First",
       performance: "Fast Loading"
     },
-    testimonial: {
-      text: "The website beautifully represents our Ayurvedic brand. Customer engagement and conversions improved significantly after launch.",
-      author: "Vedariya Brand Owner"
-    },
     keyHighlights: [
       "Premium Ayurvedic skincare e-commerce",
       "SEO-optimized with structured data",
@@ -855,6 +810,7 @@ export const projectsData = [
     category: "E-Commerce",
     description: "Complete e-commerce website for a plywood brand with product catalog, categories, order management, and user-friendly shopping flow. Clean UI/UX optimized for SEO and conversions with high performance scores.",
     image: "/serviwo.png",
+    visual: "catalog",
     demoUrl: "https://www.omplywoods.com/",
     githubUrl: "#",
     technologies: ["Next.js", "MongoDB", "Tailwind CSS", "TypeScript", "Vercel"],
@@ -885,10 +841,6 @@ export const projectsData = [
       performance: "High Scores",
       responsive: "All Devices"
     },
-    testimonial: {
-      text: "Our online presence transformed after the website launch. Customers find it easy to browse and order, and our search rankings improved significantly.",
-      author: "Omplywoods Brand Owner"
-    },
     keyHighlights: [
       "Complete plywood e-commerce platform",
       "Product catalog with categories and search",
@@ -903,6 +855,7 @@ export const projectsData = [
     category: "Industry Solution",
     description: "Platform digitizing India's tailoring industry. Digital measurement profiles, order tracking with multi-stage status updates, fabric and design photo documentation, billing with advance payments, WhatsApp notifications, and location-based tailor discovery.",
     image: "/serviwo.png",
+    visual: "measure",
     demoUrl: "https://tailoring-app-orcin.vercel.app/",
     githubUrl: "#",
     technologies: ["Next.js", "Node.js", "MongoDB", "Google Maps", "WhatsApp API"],
@@ -938,10 +891,6 @@ export const projectsData = [
       tracking: "6-Stage Orders",
       notifications: "WhatsApp",
       discovery: "Location-Based"
-    },
-    testimonial: {
-      text: "SilaiConnect digitized our entire shop workflow. No more lost measurements or missed delivery dates. The WhatsApp notifications keep customers informed automatically.",
-      author: "Tailor Shop Owner"
     },
     keyHighlights: [
       "Digitizing India's tailoring industry",

@@ -1,13 +1,16 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { projectsData } from '@/data/projectsData';
 import ProjectCover from './ProjectCover';
+import ProjectVisual, { type VisualKind } from './ProjectVisual';
 
 const services = [
   {
     title: 'AI & LLM Integration',
+    visual: 'pipeline' as VisualKind,
     desc: 'Production AI pipelines with Claude API, OpenAI, and Azure OpenAI',
     features: ['Document Processing Pipelines', 'Natural Language Analytics', 'Structured Output Parsing', 'Hybrid AI + Deterministic'],
     gradient: 'from-violet-600 to-violet-700',
@@ -16,6 +19,7 @@ const services = [
   },
   {
     title: 'Full Stack Development',
+    visual: 'stack' as VisualKind,
     desc: 'End-to-end web applications with Next.js, React, Node.js, and NestJS',
     features: ['Next.js & React', 'Node.js & NestJS', 'TypeScript', 'Multi-tenant SaaS'],
     gradient: 'from-blue-600 to-blue-700',
@@ -24,6 +28,7 @@ const services = [
   },
   {
     title: 'CRM & Enterprise',
+    visual: 'kanban' as VisualKind,
     desc: 'Enterprise-grade CRM systems with visual pipelines and lead automation',
     features: ['Lead Management', 'Sales Pipeline', 'Analytics Dashboard', 'Automated Workflows'],
     gradient: 'from-green-600 to-green-700',
@@ -32,6 +37,7 @@ const services = [
   },
   {
     title: 'Healthcare SaaS',
+    visual: 'roster' as VisualKind,
     desc: 'Multi-tenant healthcare platforms with shift management and billing',
     features: ['Shift Scheduling', 'Automated Invoicing', 'eSignature Workflows', 'Real-time Coordination'],
     gradient: 'from-red-600 to-red-700',
@@ -40,6 +46,7 @@ const services = [
   },
   {
     title: 'E-Commerce & POS',
+    visual: 'receipt' as VisualKind,
     desc: 'Online stores with payment gateways and point-of-sale systems',
     features: ['Stripe & Payment Gateways', 'Inventory Management', 'GST Billing', 'SEO Optimized'],
     gradient: 'from-orange-600 to-orange-700',
@@ -48,6 +55,7 @@ const services = [
   },
   {
     title: 'Backend & Infrastructure',
+    visual: 'infra' as VisualKind,
     desc: 'Scalable APIs, job orchestration, and cloud deployment',
     features: ['Hatchet Orchestration', 'Docker & Redis', 'Supabase & MongoDB', 'Microservices'],
     gradient: 'from-slate-600 to-slate-700',
@@ -60,6 +68,8 @@ const featuredIds = ['1', '2', '3', '4', '5', '8'];
 const featuredProjects = projectsData.filter((p) => featuredIds.includes(p.id));
 
 export default function Services() {
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [hoveredService, setHoveredService] = useState<string | null>(null);
   return (
     <section id="services" className="relative overflow-hidden" style={{ background: '#f6f9fc', padding: '100px 24px 110px' }}>
       <div className="max-w-[1180px] mx-auto relative">
@@ -91,40 +101,56 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="bg-white rounded-[20px] shadow-[0_20px_44px_-28px_rgba(15,23,42,0.25)] overflow-hidden hover:-translate-y-1.5 hover:shadow-[0_28px_54px_-24px_rgba(15,23,42,0.35)] transition-all duration-200"
+              onMouseEnter={() => setHoveredService(service.title)}
+              onMouseLeave={() => setHoveredService(null)}
+              className="surface surface-hover overflow-hidden"
             >
-              {/* Gradient Header */}
-              <div className={`bg-gradient-to-r ${service.gradient} p-6 text-white`}>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-[12px] bg-white/[.16] flex items-center justify-center">
-                    {service.icon}
-                  </div>
-                  <span className="bg-white/[.20] backdrop-blur-sm rounded-lg px-3 py-1 text-sm font-semibold">
-                    {service.projects} Projects
-                  </span>
-                </div>
-                <h3 className="font-heading text-xl font-bold mb-1">{service.title}</h3>
-                <p className="text-sm opacity-90">{service.desc}</p>
+              {/* Live vignette of the thing this service produces */}
+              <div className="relative h-[132px] overflow-hidden">
+                <ProjectVisual
+                  kind={service.visual}
+                  active={hoveredService === service.title}
+                />
+                <span className="absolute right-3 top-3 z-10 rounded-lg bg-black/35 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+                  {service.projects} projects
+                </span>
+              </div>
+
+              <div className="border-b border-hairline px-6 pb-5 pt-5">
+                <h3 className="font-heading text-xl font-bold text-ink">{service.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{service.desc}</p>
               </div>
 
               {/* Features */}
               <div className="p-6">
-                <p className="font-semibold text-slate-900 text-sm mb-3">Key Features:</p>
+                <p className="mb-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-4">
+                  What&apos;s included
+                </p>
                 <ul className="space-y-2.5">
-                  {service.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2.5 text-sm text-slate-600">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="flex-none text-green-500">
-                        <path d="M5 12l5 5L19 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  {service.features.map((f, fi) => (
+                    <motion.li
+                      key={f}
+                      initial={{ opacity: 0, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: 0.1 + fi * 0.06 }}
+                      className="flex items-center gap-2.5 text-sm text-ink-2"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="flex-none" style={{ color: 'var(--brand-deep)' }}>
+                        <path d="M5 12l5 5L19 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       {f}
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
                 <Link
                   href="/contact"
-                  className="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl mt-5 transition-colors"
+                  className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-subtle py-3 text-sm font-semibold text-ink-2 transition-all duration-300 hover:border-[var(--line-brand)] hover:bg-[var(--brand-tint)] hover:text-[var(--brand-deeper)]"
                 >
-                  Learn More
+                  Discuss this
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
                 </Link>
               </div>
             </motion.div>
@@ -155,10 +181,12 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
+              onMouseEnter={() => setHovered(project.id)}
+              onMouseLeave={() => setHovered(null)}
               className="bg-white rounded-[20px] shadow-[0_20px_40px_-28px_rgba(15,23,42,0.22)] overflow-hidden hover:-translate-y-1 hover:shadow-[0_28px_50px_-24px_rgba(15,23,42,0.32)] transition-all duration-200"
             >
               <div className="relative overflow-hidden">
-                <ProjectCover image={project.image} title={project.title} category={project.category} />
+                <ProjectCover visual={project.visual as VisualKind} category={project.category} active={hovered === project.id} />
                 <span className="absolute top-3 right-3 bg-black/70 text-white px-3 py-1 rounded-full text-xs z-10">
                   {project.category}
                 </span>

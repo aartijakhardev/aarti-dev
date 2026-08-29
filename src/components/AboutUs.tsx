@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 const roles = [
   {
     title: 'Development',
-    desc: 'Full stack engineers building AI pipelines, SaaS platforms, and enterprise applications',
+    desc: 'AI pipelines, SaaS platforms and enterprise applications, built end to end',
     gradient: 'from-blue-500 to-blue-600',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -17,7 +17,7 @@ const roles = [
   },
   {
     title: 'Design',
-    desc: 'UI/UX designers creating clean, conversion-focused interfaces across web and mobile',
+    desc: 'Clean, conversion-focused interfaces designed in-house across web and mobile',
     gradient: 'from-violet-500 to-violet-600',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -29,7 +29,7 @@ const roles = [
   },
   {
     title: 'Management',
-    desc: 'Project managers ensuring on-time delivery, clear communication, and quality control',
+    desc: 'Clear communication, daily updates and on-time delivery, owned by the same team',
     gradient: 'from-green-500 to-green-600',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -45,9 +45,7 @@ const roles = [
 const avatars = [
   { letter: 'A', bg: 'bg-blue-500' },
   { letter: 'K', bg: 'bg-violet-500' },
-  { letter: 'D', bg: 'bg-green-500' },
-  { letter: 'S', bg: 'bg-orange-500' },
-  { letter: 'M', bg: 'bg-pink-500' },
+  { letter: 'S', bg: 'bg-teal-500' },
 ];
 
 export default function AboutUs() {
@@ -70,7 +68,7 @@ export default function AboutUs() {
               <span className="text-primary-600">Ships Big Products</span>
             </h2>
             <p className="text-[16.5px] text-slate-500 leading-relaxed mb-5">
-              Serviwo is a software development agency with a focused team of 5-6 professionals spanning development, design, and project management. We keep our team lean on purpose so every project gets senior-level attention from start to finish.
+              Serviwo is a software development agency built around a three-person core team. We keep it deliberately small so every project gets senior-level attention from the people actually writing the code — no account layer, no handoff to a junior bench.
             </p>
             <p className="text-[16.5px] text-slate-500 leading-relaxed mb-8">
               Our work ranges from AI document processing pipelines built with Claude API and OpenAI to enterprise CRM systems, healthcare SaaS platforms, and high-performance e-commerce stores. 17 production projects shipped and running.
@@ -90,8 +88,8 @@ export default function AboutUs() {
                 ))}
               </div>
               <div>
-                <p className="font-semibold text-slate-900">5-6 Member Team</p>
-                <p className="text-sm text-slate-500">Developers, Designers & Management</p>
+                <p className="font-semibold text-slate-900">Three-person core team</p>
+                <p className="text-sm text-slate-500">Engineering, design and delivery</p>
               </div>
             </div>
           </motion.div>

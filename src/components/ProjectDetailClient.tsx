@@ -14,6 +14,7 @@ import {
 } from 'react-icons/fa';
 import { Project } from '@/data/projectsData';
 import ProjectCover from './ProjectCover';
+import type { VisualKind } from './ProjectVisual';
 
 const roleIcons = {
   "Admin Dashboard": <FaUser className="text-red-500" />,
@@ -90,7 +91,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
               className="order-1 lg:order-2"
             >
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <ProjectCover image={project.image} title={project.title} category={project.category} className="h-[300px] lg:h-[360px]" />
+                <ProjectCover visual={project.visual as VisualKind} category={project.category} className="h-[300px] lg:h-[360px]" active />
               </div>
             </motion.div>
           </div>
@@ -222,22 +223,6 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                 </div>
               ))}
             </div>
-          </motion.div>
-        )}
-
-        {/* Testimonial */}
-        {project.testimonial && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="bg-white rounded-2xl shadow-lg p-8 mb-12 text-center"
-          >
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Client Testimonial</h2>
-            <blockquote className="text-xl text-gray-600 italic mb-4">
-              &quot;{project.testimonial.text}&quot;
-            </blockquote>
-            <p className="text-gray-500 font-semibold">— {project.testimonial.author}</p>
           </motion.div>
         )}
 

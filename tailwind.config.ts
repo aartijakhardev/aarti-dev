@@ -15,6 +15,22 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        ink: {
+          DEFAULT: "var(--ink)",
+          2: "var(--ink-2)",
+          3: "var(--ink-3)",
+          4: "var(--ink-4)",
+        },
+        surface: {
+          DEFAULT: "var(--bg)",
+          subtle: "var(--bg-subtle)",
+          muted: "var(--bg-muted)",
+          inverse: "var(--bg-inverse)",
+        },
+        hairline: {
+          DEFAULT: "var(--line)",
+          strong: "var(--line-strong)",
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
@@ -26,7 +42,24 @@ const config: Config = {
           700: '#0369a1',
           800: '#075985',
           900: '#0c4a6e',
+          950: '#082f49',
         },
+      },
+      boxShadow: {
+        xs: "var(--shadow-xs)",
+        sm: "var(--shadow-sm)",
+        md: "var(--shadow-md)",
+        lg: "var(--shadow-lg)",
+        xl: "var(--shadow-xl)",
+        brand: "var(--shadow-brand)",
+        "brand-lg": "var(--shadow-brand-lg)",
+      },
+      borderRadius: {
+        "4xl": "28px",
+        "5xl": "36px",
+      },
+      maxWidth: {
+        site: "1180px",
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

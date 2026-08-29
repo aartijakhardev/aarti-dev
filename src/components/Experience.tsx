@@ -1,12 +1,15 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
+import ProjectVisual, { type VisualKind } from './ProjectVisual';
 
 const experienceRows = [
   {
     tag: 'AI Platform',
     tagBg: 'bg-purple-100 text-purple-700',
     title: 'AI Document Processing Pipeline',
+    visual: 'pipeline' as VisualKind,
     description: 'Production SaaS platform with a multi-stage AI pipeline using Claude API. Hybrid architecture where AI extracts structured data and deterministic code validates output — with Hatchet job orchestration and parallel processing.',
     bullets: [
       'Claude API with structured output parsing',
@@ -31,7 +34,8 @@ const experienceRows = [
     tag: 'Enterprise CRM',
     tagBg: 'bg-blue-100 text-blue-700',
     title: 'CRM for Lead Management',
-    description: 'Enterprise-grade CRM solutions that increased client conversion rates by 40% through intelligent lead scoring and automated workflows — scalable systems serving businesses across multiple industries.',
+    visual: 'kanban' as VisualKind,
+    description: 'Enterprise-grade CRM with intelligent lead scoring, automated follow-up workflows and a visual sales pipeline — used by sales teams across multiple business units.',
     bullets: [
       'Smart lead tracking & scoring algorithms',
       'Automated follow-up sequences',
@@ -40,8 +44,8 @@ const experienceRows = [
     ],
     bulletColor: 'bg-blue-600',
     cardGradient: 'from-blue-600 to-blue-800',
-    statMain: '40% Increase',
-    statSub: 'In client conversion rates',
+    statMain: 'Multi-Unit',
+    statSub: 'Sales teams across business units',
     reversed: true,
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
@@ -53,7 +57,8 @@ const experienceRows = [
     tag: 'Healthcare SaaS',
     tagBg: 'bg-green-100 text-green-700',
     title: 'Healthcare Management System',
-    description: 'A comprehensive healthcare platform serving 500+ caregivers, streamlining operations and reducing administrative overhead by 60% — a complete solution for modern healthcare management.',
+    visual: 'roster' as VisualKind,
+    description: 'A healthcare platform serving 500+ caregivers, with shift reconciliation against real punch events, custom billing logic and digital signature workflows — replacing manual scheduling and invoicing.',
     bullets: [
       'Intelligent shift scheduling system',
       'Automated invoicing & payments',
@@ -128,6 +133,7 @@ const whyPartner = [
 ];
 
 export default function Experience() {
+  const [hovered, setHovered] = useState<string | null>(null);
   return (
     <section
       id="experience"
@@ -165,18 +171,23 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.7, delay: i * 0.1 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white border border-[#e9eef4] rounded-3xl shadow-[0_24px_50px_-34px_rgba(15,23,42,0.28)]"
+              onMouseEnter={() => setHovered(row.title)}
+              onMouseLeave={() => setHovered(null)}
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white border border-[#e9eef4] rounded-3xl shadow-[0_24px_50px_-34px_rgba(15,23,42,0.28)] transition-shadow duration-500 hover:shadow-[0_34px_64px_-30px_rgba(15,23,42,0.36)]"
               style={{ padding: 'clamp(24px, 3vw, 40px)' }}
             >
-              {/* Gradient Card */}
-              <div className={`${row.reversed ? 'md:order-2' : ''} relative p-[34px] rounded-[20px] bg-gradient-to-br ${row.cardGradient} text-white overflow-hidden min-h-[200px] flex flex-col justify-between`}>
-                <div className="absolute -top-10 -right-10 w-[180px] h-[180px] rounded-full bg-white/[.12]" />
-                <div className="w-14 h-14 rounded-[14px] bg-white/[.16] flex items-center justify-center relative">
-                  {row.icon}
+              {/* Live vignette of the system itself */}
+              <div className={`${row.reversed ? 'md:order-2' : ''} overflow-hidden rounded-[20px] border border-hairline`}>
+                <div className="relative h-[196px]">
+                  <ProjectVisual kind={row.visual} active={hovered === row.title} />
                 </div>
-                <div className="relative">
-                  <div className="font-heading text-[28px] font-bold">{row.statMain}</div>
-                  <div className="text-sm opacity-85 mt-0.5">{row.statSub}</div>
+                <div className="flex items-baseline justify-between gap-4 bg-white px-5 py-4">
+                  <span className="font-heading text-[22px] font-bold tracking-[-0.02em] text-ink">
+                    {row.statMain}
+                  </span>
+                  <span className="text-right text-[12.5px] leading-tight text-ink-3">
+                    {row.statSub}
+                  </span>
                 </div>
               </div>
 
@@ -224,13 +235,23 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="bg-white border border-[#e9eef4] rounded-2xl p-6 text-center hover:-translate-y-1.5 hover:shadow-[0_20px_36px_-24px_rgba(15,23,42,0.4)] hover:border-[#d7e6f5] transition-all duration-200"
+              whileHover={{ y: -6 }}
+              className="surface surface-hover group relative overflow-hidden p-6 text-center"
             >
-              <div className={`w-[46px] h-[46px] rounded-xl mx-auto mb-3 bg-gradient-to-br ${skill.gradient} text-white flex items-center justify-center`}>
+              {/* Brand wash that rises on hover */}
+              <span
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-0 transition-all duration-500 group-hover:h-full"
+                style={{ background: 'linear-gradient(0deg, var(--brand-tint), transparent)' }}
+              />
+              <motion.div
+                className={`relative mx-auto mb-3 flex h-[46px] w-[46px] items-center justify-center rounded-xl bg-gradient-to-br ${skill.gradient} text-white`}
+                whileHover={{ rotate: -6, scale: 1.08 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+              >
                 {skill.icon}
-              </div>
-              <div className="font-bold text-[15px] text-slate-900">{skill.name}</div>
-              <div className="text-[12.5px] text-slate-400 mt-[3px]">{skill.sub}</div>
+              </motion.div>
+              <div className="relative text-[15px] font-bold text-ink">{skill.name}</div>
+              <div className="relative mt-[3px] text-[12.5px] text-ink-4">{skill.sub}</div>
             </motion.div>
           ))}
         </div>

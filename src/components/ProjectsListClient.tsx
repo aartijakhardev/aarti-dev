@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import type { Project } from '@/data/projectsData';
 import ProjectCover from './ProjectCover';
+import type { VisualKind } from './ProjectVisual';
 
 const categories = [
   'All',
@@ -21,6 +22,7 @@ const categories = [
 
 export default function ProjectsListClient({ projects }: { projects: Project[] }) {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [hovered, setHovered] = useState<string | null>(null);
 
   const filtered =
     activeCategory === 'All'
@@ -63,10 +65,12 @@ export default function ProjectsListClient({ projects }: { projects: Project[] }
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ scale: 1.02, y: -5 }}
+              onMouseEnter={() => setHovered(project.id)}
+              onMouseLeave={() => setHovered(null)}
               className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
             >
               <div className="relative overflow-hidden">
-                <ProjectCover image={project.image} title={project.title} category={project.category} />
+                <ProjectCover visual={project.visual as VisualKind} category={project.category} active={hovered === project.id} />
                 <div className="absolute top-4 right-4 bg-black/70 text-white px-3 py-1 rounded-full text-xs z-10">
                   {project.category}
                 </div>

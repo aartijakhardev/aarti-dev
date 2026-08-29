@@ -1,93 +1,122 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { FaUpwork } from 'react-icons/fa6';
+import { reviews, reviewSourceUrl } from '@/data/reviews';
+import { EASE, Reveal, Spotlight } from '@/lib/motion';
 
-const testimonials = [
-  {
-    text: 'The hybrid AI pipeline processes our documents with remarkable accuracy. The combination of AI extraction with deterministic validation gives us confidence in the output quality.',
-    author: 'AI Document Pipeline Client',
-    role: 'SaaS Platform',
-  },
-  {
-    text: 'MESH transformed how we manage caregiver shifts. The reconciliation engine alone saved us hours of manual work every week, and the real-time updates keep everyone coordinated.',
-    author: 'Healthcare Agency Manager',
-    role: 'MESH Platform',
-  },
-  {
-    text: 'Our conversion rate improved by 40% after implementing this CRM. The automated lead assignment and visual pipeline changed how our sales team operates.',
-    author: 'Sales Director',
-    role: 'Enterprise CRM',
-  },
-  {
-    text: 'The POS system handles everything our shop needs. GST calculations, credit tracking, and the bulk import saved us days of manual data entry.',
-    author: 'Retail Shop Owner',
-    role: 'Stock Management & POS',
-  },
-  {
-    text: 'Being able to query our data in plain English transformed how our team makes decisions. No more waiting for custom reports.',
-    author: 'Analytics Platform User',
-    role: 'NL Analytics Platform',
-  },
-  {
-    text: 'EduManage transformed our school administration completely. The multi-role system and real-time analytics have increased our efficiency by 60%.',
-    author: 'Principal, Modern Academy',
-    role: 'EduManage',
-  },
-];
+/**
+ * Client reviews, sourced from Upwork where they are publicly verifiable.
+ *
+ * This section renders nothing while `reviews` is empty — the site should show
+ * no social proof at all rather than social proof it cannot stand behind.
+ */
 
-const StarIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="#facc15" className="flex-none">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-);
+function Stars({ rating }: { rating: number }) {
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg
+          key={i}
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill={i < Math.round(rating) ? '#f59e0b' : '#e2e8f0'}
+          className="flex-none"
+          aria-hidden
+        >
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      ))}
+      <span className="ml-1.5 text-[12.5px] font-bold tabular-nums text-ink-2">
+        {rating.toFixed(1)}
+      </span>
+    </div>
+  );
+}
 
 export default function Testimonials() {
-  return (
-    <section className="relative overflow-hidden" style={{ background: '#f6f9fc', padding: '100px 24px' }}>
-      <div className="max-w-[1180px] mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-[60px]"
-        >
-          <span className="inline-block bg-yellow-100 text-yellow-700 text-xs font-bold tracking-[.06em] uppercase px-4 py-[7px] rounded-full mb-5">
-            Client Feedback
-          </span>
-          <h2 className="font-heading font-bold tracking-[-0.025em] leading-[1.05] mb-4" style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}>
-            What Our Clients Say
-          </h2>
-          <p className="text-lg text-slate-500">
-            Real feedback from real projects across AI, SaaS, healthcare, and enterprise
-          </p>
-        </motion.div>
+  if (reviews.length === 0) return null;
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {testimonials.map((item, i) => (
+  return (
+    <section
+      id="reviews"
+      className="section-y relative overflow-hidden px-6"
+      style={{ background: 'var(--bg-subtle)' }}
+    >
+      <div
+        className="pointer-events-none absolute left-[-8%] top-[12%] h-[460px] w-[460px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(56,189,248,.10), transparent 62%)' }}
+      />
+
+      <div className="relative mx-auto max-w-site">
+        <Reveal className="mb-14 text-center">
+          <span className="eyebrow">
+            <FaUpwork size={12} />
+            Verified on Upwork
+          </span>
+          <h2
+            className="display mt-5 text-ink"
+            style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
+          >
+            What clients say <span className="brand-gradient">in public</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-[620px] text-[17px] leading-relaxed text-ink-3">
+            Every review below is on our public Upwork profile, left by a client
+            after the contract closed. You can check each one yourself.
+          </p>
+        </Reveal>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((review, i) => (
             <motion.div
-              key={item.author}
-              initial={{ opacity: 0, y: 28 }}
+              key={`${review.project}-${i}`}
+              initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="bg-white border border-[#e9eef4] rounded-[20px] p-8 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.3)] transition-all duration-200"
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
             >
-              <div className="flex gap-1 mb-4">
-                {Array.from({ length: 5 }).map((_, j) => (
-                  <StarIcon key={j} />
-                ))}
-              </div>
-              <p className="text-[15px] leading-relaxed text-slate-600 mb-6 italic">
-                &ldquo;{item.text}&rdquo;
-              </p>
-              <div className="border-t border-[#eef2f7] pt-4">
-                <p className="font-semibold text-slate-900 text-[15px]">{item.author}</p>
-                <p className="text-sm text-primary-600">{item.role}</p>
-              </div>
+              <Spotlight className="surface surface-hover h-full">
+                <div className="flex h-full flex-col p-7">
+                  <Stars rating={review.rating} />
+
+                  <blockquote className="mt-5 flex-1 text-[15px] leading-[1.75] text-ink-2">
+                    &ldquo;{review.text}&rdquo;
+                  </blockquote>
+
+                  <div className="mt-6 flex items-end justify-between gap-4 border-t border-hairline pt-5">
+                    <div>
+                      {review.author && (
+                        <p className="text-[14.5px] font-semibold text-ink">
+                          {review.author}
+                        </p>
+                      )}
+                      <p className="text-[13px] font-medium text-primary-600">
+                        {review.project}
+                      </p>
+                    </div>
+                    <span className="flex flex-none items-center gap-1.5 text-[11.5px] font-semibold text-ink-4">
+                      <FaUpwork size={12} />
+                      {review.source}
+                    </span>
+                  </div>
+                </div>
+              </Spotlight>
             </motion.div>
           ))}
         </div>
+
+        <Reveal delay={0.1} className="mt-10 text-center">
+          <a
+            href={reviewSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            <FaUpwork size={15} />
+            Verify on Upwork
+          </a>
+        </Reveal>
       </div>
     </section>
   );

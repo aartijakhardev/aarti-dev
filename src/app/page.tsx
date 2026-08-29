@@ -6,6 +6,7 @@ import Services from "@/components/Services";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
 import AboutUs from "@/components/AboutUs";
+import Team from "@/components/Team";
 import CTA from "@/components/CTA";
 import type { Metadata } from "next";
 
@@ -112,6 +113,7 @@ export default function Home() {
       <Process />
       <Testimonials />
       <AboutUs />
+      <Team />
       <CTA />
     </>
   );
