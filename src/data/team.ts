@@ -28,6 +28,7 @@ export interface TeamMember {
     linkedin?: string;
     github?: string;
     upwork?: string;
+    behance?: string;
     portfolio?: string;
   };
   /** Monogram fallback shown until a photo exists. */
@@ -74,24 +75,20 @@ export const team: TeamMember[] = [
     motif: 'nodes',
   },
   {
-    // ⚠️ DRAFT — will not render until `draft` is removed.
-    // Name and LinkedIn are confirmed. Role, focus, bio, owns and skills are
-    // placeholders: replace them with Rashmi's real details, then delete the
-    // `draft: true` line below.
     name: 'Rashmi Rewar',
-    role: 'TODO — confirm role',
-    focus: 'TODO — one line on what they own day to day',
-    bio: 'TODO — two or three sentences on what they actually do at Serviwo.',
-    owns: ['TODO', 'TODO', 'TODO'],
-    skills: ['TODO'],
+    role: 'UI/UX Designer',
+    focus: 'Product design, design systems and developer handoff',
+    bio: 'Owns design end to end — research and wireframes through to design systems and pixel-accurate handoff. Designed this site, plus a SaaS landing page and a shop-management PWA used by 50+ auto-parts shops across India.',
+    owns: ['Product UI & UX', 'Design systems', 'Developer handoff'],
+    skills: ['Figma', 'Design Systems', 'Prototyping', 'User Research', 'Responsive UI'],
     // photo: '/team/rashmi-rewar.jpg',
     links: {
       linkedin: 'https://www.linkedin.com/in/rashmi-rewar-020064359/',
+      behance: 'https://behance.net/rashmirewar',
     },
     initials: 'RR',
     accent: 'teal',
     motif: 'flow',
-    draft: true,
   },
 ];
 

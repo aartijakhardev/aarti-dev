@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 
 type FormData = {
@@ -10,9 +11,28 @@ type FormData = {
   message: string;
 };
 
-export default function ContactForm() {
+/** Labels for the project types the CTA panel can deep-link with. */
+const PROJECT_TYPES: Record<string, string> = {
+  'ai-pipeline': 'AI & LLM pipeline',
+  saas: 'SaaS platform',
+  crm: 'Enterprise CRM / internal tools',
+  commerce: 'E-commerce or POS',
+  other: 'Something else',
+};
+
+function ContactFormInner() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [projectType, setProjectType] = useState('');
+  const searchParams = useSearchParams();
+
+  // The CTA panel deep-links here with ?type=..., so the enquiry arrives
+  // already knowing what the visitor is after.
+  useEffect(() => {
+    const key = searchParams.get('type');
+    if (key && PROJECT_TYPES[key]) setProjectType(PROJECT_TYPES[key]);
+  }, [searchParams]);
 
   const {
     register,
@@ -23,20 +43,29 @@ export default function ContactForm() {
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    
-    // Simulate form submission - In production, replace with actual API call
+    setErrorMessage('');
+
     try {
-      // Example: await fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) });
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      
-      console.log('Form submitted:', data);
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, projectType }),
+      });
+
+      if (!res.ok) {
+        const payload = await res.json().catch(() => ({}));
+        throw new Error(payload.error || 'Something went wrong.');
+      }
+
       setSubmitStatus('success');
       reset();
-      
-      // Reset success message after 5 seconds
-      setTimeout(() => setSubmitStatus('idle'), 5000);
+      setTimeout(() => setSubmitStatus('idle'), 8000);
     } catch (error) {
-      console.error('Error submitting form:', error);
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : 'Could not send. Please email us directly.'
+      );
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -124,6 +153,28 @@ export default function ContactForm() {
           >
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Request a Consultation</h2>
             
+            {projectType && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-6 flex items-center gap-2.5 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span className="text-sm text-primary-800">
+                  Enquiring about <strong className="font-semibold">{projectType}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setProjectType('')}
+                  className="ml-auto text-xs font-semibold text-primary-600 underline-offset-2 hover:underline"
+                >
+                  Change
+                </button>
+              </motion.div>
+            )}
+
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-6">
               <div>
                 <input
@@ -201,7 +252,7 @@ export default function ContactForm() {
                   animate={{ opacity: 1, y: 0 }}
                   className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl"
                 >
-                  Something went wrong. Please try again or email me directly.
+                  {errorMessage || 'Something went wrong. Please try again or email us directly.'}
                 </motion.div>
               )}
             </form>
@@ -221,3 +272,10 @@ export default function ContactForm() {
   );
 }
 
+export default function ContactForm() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <ContactFormInner />
+    </Suspense>
+  );
+}

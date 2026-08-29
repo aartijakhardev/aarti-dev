@@ -1,45 +1,105 @@
 /**
  * Client reviews — real ones only.
  *
- * These come from Upwork, where they are publicly verifiable. Paste each
- * review exactly as the client wrote it. Do not paraphrase, do not round a
- * rating up, and do not add a review that is not on a real profile.
+ * Every entry below is transcribed from a public Upwork profile. Quote text is
+ * verbatim, ratings are exactly as displayed, and endorsement tags are the
+ * ones the client actually selected.
  *
- * The section renders nothing at all while this array is empty, so the site
- * is never carrying invented social proof.
+ * Rules for adding to this file:
+ *   1. Copy the feedback text exactly. Never paraphrase or tidy the grammar.
+ *   2. Use the rating shown, even when it is not a 5.
+ *   3. Only name a client if Upwork shows the name publicly.
+ *   4. A contract with a rating but no written feedback is fine — leave `text`
+ *      undefined and the card renders the rating alone.
  *
- * How to fill this in:
- *   1. Open the Upwork profile → Work History.
- *   2. Copy the feedback text verbatim into `text`.
- *   3. Use whatever attribution Upwork shows publicly. If the client name is
- *      private, keep the job title — never invent a name or company.
- *   4. Set `rating` to the score actually shown (e.g. 5 or 4.9).
+ * The section renders nothing while this array is empty, so the site is never
+ * carrying invented social proof.
  */
 
 export interface Review {
-  /** The client's feedback, word for word. */
-  text: string;
-  /** Job title as it appears on the contract. */
+  /** The client's feedback, word for word. Omit if they left a rating only. */
+  text?: string;
+  /** Contract title as it appears on Upwork. */
   project: string;
-  /** Public client name if shown, otherwise leave undefined. */
-  author?: string;
   /** Score exactly as displayed. */
-  rating: number;
-  /** Where it can be independently checked. */
+  rating?: number;
+  /** Contract dates, as shown. */
+  period?: string;
+  /** Endorsement tags the client selected. */
+  endorsements?: string[];
+  /** Which member of the team held the contract. */
+  freelancer?: string;
+  /** Upwork shows feedback on live contracts too — say so rather than imply it closed. */
+  status?: 'Completed' | 'In progress';
   source: 'Upwork';
-  /** Link to the profile or contract, if public. */
-  url?: string;
 }
 
-/** Public profile the reviews can be verified against. */
-export const reviewSourceUrl = 'https://www.upwork.com/freelancers/kavitajakhar';
+/** Public profiles these reviews can be verified against. */
+export const reviewProfiles: { name: string; url: string }[] = [
+  {
+    name: 'Aarti Jakhar',
+    url: 'https://www.upwork.com/freelancers/~aartijakhar',
+  },
+  {
+    name: 'Kavita Jakhar',
+    url: 'https://www.upwork.com/freelancers/kavitajakhar',
+  },
+];
+
+/** Aggregate endorsement tags Upwork surfaces under "Insights from completed jobs". */
+export const reviewHighlights = [
+  'Clear Communicator',
+  'Committed to Quality',
+  'Professional',
+  'Solution Oriented',
+];
 
 export const reviews: Review[] = [
-  // Paste real Upwork reviews here, e.g.
-  // {
-  //   text: 'Exactly what the client wrote, unedited.',
-  //   project: 'AI Document Processing Pipeline',
-  //   rating: 5,
-  //   source: 'Upwork',
-  // },
+  {
+    text: 'Amazing working with Kavita. Very fast and meticulous developer',
+    project: 'Nodejs developer for online management',
+    rating: 5.0,
+    period: 'Feb 26, 2026 – present · reviewed Jul 2, 2026',
+    freelancer: 'Kavita Jakhar',
+    status: 'In progress',
+    source: 'Upwork',
+  },
+  {
+    text: 'Aarti was responsive, professional, and dedicated throughout the engagement.',
+    project: 'AI-Powered Analysis Platform Development',
+    rating: 4.0,
+    period: 'Jun 17 – Jun 28, 2026',
+    endorsements: ['Professional'],
+    freelancer: 'Aarti Jakhar',
+    status: 'Completed',
+    source: 'Upwork',
+  },
+  {
+    text: 'Great job, thank u so much',
+    project: 'NextJS Tailwind front end work',
+    rating: 5.0,
+    period: 'Feb 5 – May 14, 2026',
+    endorsements: ['Committed to Quality', 'Solution Oriented', 'Clear Communicator'],
+    freelancer: 'Aarti Jakhar',
+    status: 'Completed',
+    source: 'Upwork',
+  },
+  {
+    // Five stars, no written feedback left by the client.
+    project: 'Frontend Developer Needed for Quiz Funnel UI & Design Implementation',
+    rating: 5.0,
+    period: 'Apr 13 – Apr 16, 2026',
+    freelancer: 'Kavita Jakhar',
+    status: 'Completed',
+    source: 'Upwork',
+  },
+  {
+    // Five stars, no written feedback left by the client.
+    project: 'Web developer needed urgently!',
+    rating: 5.0,
+    period: 'Mar 29 – May 3, 2026',
+    freelancer: 'Aarti Jakhar',
+    status: 'Completed',
+    source: 'Upwork',
+  },
 ];

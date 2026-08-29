@@ -3,126 +3,201 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
+import { FaGithub, FaLinkedin, FaUpwork, FaBehance } from 'react-icons/fa6';
+import { visibleTeam } from '@/data/team';
+
+const QUICK_LINKS = [
+  { href: '#experience', label: 'Work' },
+  { href: '#services', label: 'Services' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#process', label: 'Process' },
+  { href: '#team', label: 'Team' },
+  { href: '#about', label: 'About' },
+];
+
+const LINK_ICONS = {
+  linkedin: FaLinkedin,
+  github: FaGithub,
+  upwork: FaUpwork,
+  behance: FaBehance,
+  portfolio: FaGithub,
+} as const;
 
 export default function Footer() {
   const router = useRouter();
   const pathname = usePathname();
 
   const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      if (pathname !== '/') {
-        router.push('/' + href);
-      } else {
-        const element = document.querySelector(href);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    const scrollTo = () =>
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (pathname !== '/') {
+      router.push('/' + href);
+      setTimeout(scrollTo, 320);
+    } else {
+      scrollTo();
     }
   };
 
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-[1180px] mx-auto px-6 py-[60px]">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* Column 1: Description + Team Links */}
-          <div className="md:col-span-1">
-            <div className="mb-5">
-              <Image
-                src="/amazing.png"
-                alt="Serviwo"
-                width={280}
-                height={80}
-                className="h-[26px] w-auto"
-              />
-            </div>
-            <p className="text-slate-400 text-[15px] leading-relaxed mb-6">
-              Software development agency specializing in AI document processing pipelines, LLM integrations, enterprise CRM, healthcare SaaS, and full stack web platforms.
+    <footer
+      className="relative overflow-hidden text-white"
+      style={{
+        background:
+          'radial-gradient(800px 400px at 12% 0%, #14263c 0%, transparent 58%), linear-gradient(180deg, #0b1626 0%, #070f1c 100%)',
+      }}
+    >
+      {/* Hairline of brand light along the top edge */}
+      <div
+        className="absolute inset-x-0 top-0 h-px"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent, rgba(56,189,248,.55) 30%, rgba(125,211,252,.35) 55%, transparent)',
+        }}
+      />
+      <div className="grid-lines-dark absolute inset-0 opacity-60" />
+
+      <div className="relative mx-auto max-w-site px-6 pb-10 pt-[72px]">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Identity */}
+          <div className="lg:col-span-5">
+            <Image
+              src="/amazing.png"
+              alt="Serviwo"
+              width={280}
+              height={80}
+              className="h-[26px] w-auto"
+            />
+            <p className="measure mt-5 text-[15px] leading-relaxed text-slate-400">
+              Software development agency building AI document processing
+              pipelines, LLM integrations, enterprise CRM, healthcare SaaS and
+              full stack web platforms.
             </p>
 
-            {/* Aarti */}
-            <p className="text-slate-500 text-xs font-semibold tracking-wide uppercase mb-2.5">Aarti Jakhar</p>
-            <div className="flex flex-wrap gap-2 mb-5">
-              <a href="https://github.com/aartiJakhar" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-400 text-[13px] font-medium bg-white/[.06] border border-white/[.10] rounded-full px-3.5 py-1.5 hover:bg-white/[.12] hover:text-slate-200 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
-                GitHub
-              </a>
-              <a href="https://in.linkedin.com/in/aarti-jakhar-developer" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-400 text-[13px] font-medium bg-white/[.06] border border-white/[.10] rounded-full px-3.5 py-1.5 hover:bg-white/[.12] hover:text-slate-200 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18V9.8H5.9V18h2.44zm-1.22-9.31c.85 0 1.38-.56 1.38-1.27-.02-.72-.53-1.27-1.36-1.27-.84 0-1.38.55-1.38 1.27s.53 1.27 1.36 1.27zm4.7 9.31v-4.57c0-.25.02-.49.09-.67.19-.49.63-.99 1.37-.99.97 0 1.36.74 1.36 1.82V18h2.44v-4.71c0-2.52-1.35-3.7-3.14-3.7-1.47 0-2.12.82-2.48 1.38h.02V9.8H9.38c.03.67 0 8.2 0 8.2h2.44z"/></svg>
-                LinkedIn
-              </a>
-              <a href="mailto:aarti.jakhar.dev@gmail.com" className="inline-flex items-center gap-1.5 text-slate-400 text-[13px] font-medium bg-white/[.06] border border-white/[.10] rounded-full px-3.5 py-1.5 hover:bg-white/[.12] hover:text-slate-200 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-                Email
-              </a>
-            </div>
-
-            {/* Kavita */}
-            <p className="text-slate-500 text-xs font-semibold tracking-wide uppercase mb-2.5">Kavita Jakhar</p>
-            <div className="flex flex-wrap gap-2">
-              <a href="https://github.com/kavijakhar" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-400 text-[13px] font-medium bg-white/[.06] border border-white/[.10] rounded-full px-3.5 py-1.5 hover:bg-white/[.12] hover:text-slate-200 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.upwork.com/freelancers/kavitajakhar" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-400 text-[13px] font-medium bg-white/[.06] border border-white/[.10] rounded-full px-3.5 py-1.5 hover:bg-white/[.12] hover:text-slate-200 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.56 4.14a5.13 5.13 0 0 0-4.89 3.53c-.92-1.84-1.6-4.05-2-5.53H8v8.27c0 1.4-1.13 2.54-2.53 2.54S2.93 11.8 2.93 10.4V2.14H.07v8.27A5.4 5.4 0 0 0 5.47 15.8 5.4 5.4 0 0 0 10.87 10.41V8.97c.4 1.08.93 2.17 1.6 3.12l-1.37 8.05h2.93l1-5.87c.93.57 2 .93 3.13.93 2.93 0 5.33-2.4 5.33-5.53a5.37 5.37 0 0 0-4.93-5.53z"/></svg>
-                Upwork
-              </a>
-            </div>
+            <Link
+              href="/contact"
+              className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#0b1626] transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              Start your project
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div>
-            <h4 className="font-heading font-bold text-lg mb-5">Quick Links</h4>
-            <ul className="space-y-3">
+          {/* Navigate */}
+          <div className="lg:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+              Navigate
+            </h4>
+            <ul className="mt-5 space-y-3">
               <li>
-                <Link href="/" className="text-slate-400 hover:text-primary-400 transition-colors text-[15px]">Home</Link>
+                <Link href="/" className="text-[15px] text-slate-400 transition-colors hover:text-sky-300">
+                  Home
+                </Link>
               </li>
-              {['experience', 'services', 'projects', 'process', 'about'].map((id) => (
-                <li key={id}>
+              {QUICK_LINKS.map((l) => (
+                <li key={l.href}>
                   <a
-                    href={`#${id}`}
-                    onClick={(e) => handleHashClick(e, `#${id}`)}
-                    className="text-slate-400 hover:text-primary-400 transition-colors text-[15px] cursor-pointer capitalize"
+                    href={l.href}
+                    onClick={(e) => handleHashClick(e, l.href)}
+                    className="cursor-pointer text-[15px] text-slate-400 transition-colors hover:text-sky-300"
                   >
-                    {id}
+                    {l.label}
                   </a>
                 </li>
               ))}
               <li>
-                <Link href="/contact" className="text-slate-400 hover:text-primary-400 transition-colors text-[15px]">Contact</Link>
+                <Link href="/contact" className="text-[15px] text-slate-400 transition-colors hover:text-sky-300">
+                  Contact
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Contact */}
-          <div>
-            <h4 className="font-heading font-bold text-lg mb-5">Contact</h4>
-            <ul className="space-y-4">
+          {/* Contact */}
+          <div className="lg:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+              Contact
+            </h4>
+            <ul className="mt-5 space-y-4">
               <li>
-                <a href="mailto:aarti.jakhar.dev@gmail.com" className="flex items-center gap-3 text-slate-400 hover:text-primary-400 transition-colors text-[15px]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="flex-none">
+                <a
+                  href="mailto:aarti.jakhar.dev@gmail.com"
+                  className="group flex items-start gap-3 text-[14.5px] text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  <svg className="mt-0.5 flex-none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="M3 7l9 6 9-6" />
                   </svg>
-                  aarti.jakhar.dev@gmail.com
+                  <span className="break-all">aarti.jakhar.dev@gmail.com</span>
                 </a>
               </li>
               <li>
-                <a href="tel:+917877265097" className="flex items-center gap-3 text-slate-400 hover:text-primary-400 transition-colors text-[15px]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="flex-none">
+                <a
+                  href="tel:+917877265097"
+                  className="flex items-center gap-3 text-[14.5px] text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  <svg className="flex-none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.61.68 2.38a2 2 0 0 1-.45 2.11L8.09 9.45a16 16 0 0 0 6 6l1.24-1.24a2 2 0 0 1 2.11-.45c.77.32 1.57.55 2.38.68A2 2 0 0 1 22 16.92z" />
                   </svg>
                   +91 7877 265097
                 </a>
               </li>
+              <li className="flex items-center gap-2.5 pt-1 text-[13.5px] text-slate-500">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                Taking new projects
+              </li>
+            </ul>
+          </div>
+
+          {/* The team, sourced from one place */}
+          <div className="lg:col-span-3">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+              The team
+            </h4>
+            <ul className="mt-5 space-y-4">
+              {visibleTeam.map((m) => {
+                const links = (Object.keys(LINK_ICONS) as (keyof typeof LINK_ICONS)[])
+                  .filter((k) => m.links[k])
+                  .map((k) => ({ key: k, href: m.links[k] as string, Icon: LINK_ICONS[k] }));
+
+                return (
+                  <li key={m.name}>
+                    <p className="text-[14.5px] font-semibold text-slate-200">{m.name}</p>
+                    <p className="mt-0.5 text-[12.5px] text-slate-500">{m.role}</p>
+                    <div className="mt-2 flex gap-1.5">
+                      {links.map(({ key, href, Icon }) => (
+                        <a
+                          key={key}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${m.name} on ${key}`}
+                          className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/[.06] text-slate-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-sky-300"
+                        >
+                          <Icon size={12} />
+                        </a>
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-10 pt-8 text-center text-slate-500 text-sm">
-          &copy; 2026 Serviwo. All rights reserved.
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 sm:flex-row">
+          <p className="text-[13.5px] text-slate-500">
+            © {new Date().getFullYear()} Serviwo. All rights reserved.
+          </p>
+          <p className="text-[13px] text-slate-600">
+            AI pipelines · SaaS platforms · Enterprise systems · Commerce
+          </p>
         </div>
       </div>
     </footer>

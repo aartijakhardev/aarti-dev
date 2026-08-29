@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaUpwork } from 'react-icons/fa6';
+import { FaBehance } from 'react-icons/fa6';
 import { HiOutlineGlobeAlt } from 'react-icons/hi2';
 import { visibleTeam, type TeamMember } from '@/data/team';
 import { EASE, Reveal, Spotlight } from '@/lib/motion';
@@ -39,6 +40,7 @@ const LINK_META = {
   linkedin: { icon: FaLinkedin, label: 'LinkedIn' },
   github: { icon: FaGithub, label: 'GitHub' },
   upwork: { icon: FaUpwork, label: 'Upwork' },
+  behance: { icon: FaBehance, label: 'Behance' },
   portfolio: { icon: HiOutlineGlobeAlt, label: 'Portfolio' },
 } as const;
 
