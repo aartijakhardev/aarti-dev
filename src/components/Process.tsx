@@ -88,11 +88,33 @@ const STAGES: Stage[] = [
 
 const DWELL = 5600;
 
+/**
+ * The desktop and mobile layouts are structurally different, not just
+ * restyled: desktop distributes width between panels with flex-grow, mobile
+ * is a plain stacked accordion. Relying on responsive utilities alone meant
+ * desktop-only flex sizing (`flex-basis:0`, `h-full`) leaking into a column
+ * container, which collapsed every panel to zero height.
+ */
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  return isDesktop;
+}
+
 export default function Process() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -203,7 +225,9 @@ export default function Process() {
         {/* Expanding accordion */}
         <Reveal delay={0.12}>
           <div
-            className="flex flex-col gap-3 lg:h-[352px] lg:flex-row"
+            className={
+              isDesktop ? 'flex h-[352px] flex-row gap-3' : 'flex flex-col gap-3'
+            }
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
@@ -214,11 +238,11 @@ export default function Process() {
                   key={s.n}
                   onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
-                  animate={{ flexGrow: on ? 4.2 : 1 }}
+                  animate={isDesktop ? { flexGrow: on ? 4.2 : 1 } : { flexGrow: 0 }}
                   transition={{ duration: 0.6, ease: EASE }}
                   className="relative cursor-pointer overflow-hidden rounded-3xl border transition-colors duration-500"
                   style={{
-                    flexBasis: 0,
+                    flexBasis: isDesktop ? 0 : 'auto',
                     minWidth: 0,
                     borderColor: on ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.07)',
                     background: on
@@ -248,7 +272,7 @@ export default function Process() {
                     />
                   )}
 
-                  <div className="flex h-full flex-col p-6 lg:p-7">
+                  <div className={isDesktop ? 'flex h-full flex-col p-7' : 'flex flex-col p-6'}>
                     {/* Numeral */}
                     <div className="flex items-center gap-3">
                       <span
@@ -262,20 +286,37 @@ export default function Process() {
                         {s.n}
                       </span>
 
-                      {/* Title shows inline when collapsed on mobile, always when open */}
+                      {/* Title shows inline on mobile always, on desktop only when open */}
                       <h3
                         className={
-                          'font-heading text-[19px] font-bold tracking-[-0.02em] text-white ' +
+                          'flex-1 font-heading text-[19px] font-bold tracking-[-0.02em] text-white ' +
                           (on ? 'lg:block' : 'lg:hidden')
                         }
                       >
                         {s.title}
                       </h3>
+
+                      {/* Mobile-only expand indicator */}
+                      <motion.svg
+                        className="flex-none text-slate-400 lg:hidden"
+                        animate={{ rotate: on ? 180 : 0 }}
+                        transition={{ duration: 0.3, ease: EASE }}
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </motion.svg>
                     </div>
 
                     {/* Vertical title for collapsed desktop panels */}
-                    {!on && (
-                      <div className="mt-6 hidden flex-1 lg:flex">
+                    {!on && isDesktop && (
+                      <div className="mt-6 flex flex-1">
                         <span
                           className="font-heading text-[15px] font-bold tracking-[0.02em] text-slate-400"
                           style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
@@ -293,7 +334,7 @@ export default function Process() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.4, delay: 0.12, ease: EASE }}
-                          className="mt-5 flex min-w-[260px] flex-1 flex-col"
+                          className="mt-5 flex flex-1 flex-col lg:min-w-[260px]"
                         >
                           <p className="measure text-[14.5px] leading-[1.75] text-slate-300">
                             {s.description}
