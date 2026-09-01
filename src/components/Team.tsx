@@ -13,6 +13,13 @@ const ACCENTS: Record<
   TeamMember['accent'],
   { from: string; to: string; solid: string; tint: string; soft: string }
 > = {
+  indigo: {
+    from: '#818cf8',
+    to: '#4338ca',
+    solid: '#4f46e5',
+    tint: 'rgba(79,70,229,0.10)',
+    soft: '#eef0fe',
+  },
   blue: {
     from: '#38bdf8',
     to: '#0369a1',
@@ -53,6 +60,45 @@ const LINK_META = {
  * the rest of the site instead of leaving a flat colour block.
  */
 function Motif({ motif, active }: { motif: TeamMember['motif']; active: boolean }) {
+  if (motif === 'growth') {
+    const bars = [30, 46, 34, 60, 74];
+    return (
+      <svg viewBox="0 0 200 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+        {bars.map((h, i) => (
+          <motion.rect
+            key={i}
+            x={26 + i * 32}
+            width="16"
+            rx="4"
+            fill="#fff"
+            initial={{ height: 0, y: 82 }}
+            whileInView={{ height: h, y: 82 - h }}
+            viewport={{ once: true }}
+            animate={active ? { opacity: [0.45, 0.85, 0.45] } : { opacity: 0.6 }}
+            transition={
+              active
+                ? { duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.18 }
+                : { duration: 0.6, delay: 0.1 + i * 0.08 }
+            }
+          />
+        ))}
+        <motion.path
+          d="M30 58 62 44 94 52 126 30 158 18"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.85"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.3, ease: 'easeInOut' }}
+        />
+      </svg>
+    );
+  }
+
   if (motif === 'nodes') {
     const nodes = [
       { cx: 60, cy: 26 },

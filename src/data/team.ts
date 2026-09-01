@@ -33,14 +33,35 @@ export interface TeamMember {
   };
   /** Monogram fallback shown until a photo exists. */
   initials: string;
-  accent: 'blue' | 'violet' | 'teal';
+  accent: 'indigo' | 'blue' | 'violet' | 'teal';
   /** Background motif behind the portrait. */
-  motif: 'layers' | 'nodes' | 'flow';
+  motif: 'growth' | 'layers' | 'nodes' | 'flow';
   /** Hide until the details below are confirmed. */
   draft?: boolean;
 }
 
 export const team: TeamMember[] = [
+  {
+    name: 'Ramswarup Jakhar',
+    role: 'Founder',
+    focus: 'Product strategy, client partnerships and business growth',
+    bio: 'Founded Serviwo to build and launch SaaS products. Sets product direction, scopes engagements with clients, and stays involved from the first conversation through to launch — so what gets built matches what the business actually needed.',
+    owns: ['Product strategy', 'Client partnerships', 'Business growth'],
+    skills: [
+      'Product Strategy',
+      'SaaS',
+      'Business Growth',
+      'Digital Transformation',
+      'Custom Software',
+    ],
+    // photo: '/team/ramswarup-jakhar.jpg',
+    links: {
+      // TODO: add Ramswarup's LinkedIn profile URL.
+    },
+    initials: 'RJ',
+    accent: 'indigo',
+    motif: 'growth',
+  },
   {
     name: 'Aarti Jakhar',
     role: 'Full Stack Developer',

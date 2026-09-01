@@ -9,6 +9,7 @@ import AboutUs from "@/components/AboutUs";
 import Team from "@/components/Team";
 import CTA from "@/components/CTA";
 import type { Metadata } from "next";
+import { visibleTeam } from "@/data/team";
 
 export const metadata: Metadata = {
   title: "AI & Full Stack Development Agency | Serviwo",
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://serviwo.com/serviwo.png",
-        width: 1200,
-        height: 630,
+        width: 4000,
+        height: 1000,
         alt: "Serviwo - AI & Full Stack Development Agency",
       },
     ],
@@ -50,6 +51,33 @@ const jsonLd = {
     "https://github.com/aartiJakhar",
     "https://github.com/kavijakhar",
   ],
+  numberOfEmployees: {
+    "@type": "QuantitativeValue",
+    value: visibleTeam.length,
+  },
+  founder: visibleTeam
+    .filter((m) => m.role.toLowerCase().includes("founder"))
+    .map((m) => ({
+      "@type": "Person",
+      name: m.name,
+      jobTitle: m.role,
+      ...(Object.values(m.links).filter(Boolean).length
+        ? { sameAs: Object.values(m.links).filter(Boolean) }
+        : {}),
+    })),
+  employee: visibleTeam.map((m) => ({
+    "@type": "Person",
+    name: m.name,
+    jobTitle: m.role,
+    description: m.focus,
+    ...(Object.values(m.links).filter(Boolean).length
+      ? { sameAs: Object.values(m.links).filter(Boolean) }
+      : {}),
+  })),
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "IN",
+  },
   knowsAbout: [
     "AI Document Processing",
     "Claude API Integration",
@@ -98,12 +126,24 @@ const jsonLd = {
   },
 };
 
+const webSiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Serviwo",
+  url: "https://serviwo.com",
+  publisher: { "@type": "Organization", name: "Serviwo", url: "https://serviwo.com" },
+};
+
 export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteLd) }}
       />
       <Hero />
       <TrustStats />

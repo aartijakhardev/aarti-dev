@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { visibleTeam } from '@/data/team';
 
 const roles = [
   {
@@ -42,11 +43,19 @@ const roles = [
   },
 ];
 
-const avatars = [
-  { letter: 'A', bg: 'bg-blue-500' },
-  { letter: 'K', bg: 'bg-violet-500' },
-  { letter: 'S', bg: 'bg-teal-500' },
-];
+const AVATAR_BG: Record<string, string> = {
+  indigo: 'bg-indigo-500',
+  blue: 'bg-blue-500',
+  violet: 'bg-violet-500',
+  teal: 'bg-teal-500',
+};
+
+/** Sourced from the team data — the count and the faces stay in step. */
+const avatars = visibleTeam.map((m) => ({
+  letter: m.initials.charAt(0),
+  bg: AVATAR_BG[m.accent] ?? 'bg-slate-500',
+  name: m.name,
+}));
 
 export default function AboutUs() {
   return (
@@ -68,7 +77,7 @@ export default function AboutUs() {
               <span className="text-primary-600">Ships Big Products</span>
             </h2>
             <p className="text-[16.5px] text-slate-500 leading-relaxed mb-5">
-              Serviwo is a software development agency built around a three-person core team. We keep it deliberately small so every project gets senior-level attention from the people actually writing the code — no account layer, no handoff to a junior bench.
+              {`Serviwo is a software development agency built around a ${visibleTeam.length}-person core team.`} We keep it deliberately small so every project gets senior-level attention from the people actually doing the work — no account layer, no handoff to a junior bench.
             </p>
             <p className="text-[16.5px] text-slate-500 leading-relaxed mb-8">
               Our work ranges from AI document processing pipelines built with Claude API and OpenAI to enterprise CRM systems, healthcare SaaS platforms, and high-performance e-commerce stores. 17 production projects shipped and running.
@@ -79,17 +88,18 @@ export default function AboutUs() {
               <div className="flex">
                 {avatars.map((av, i) => (
                   <div
-                    key={av.letter}
+                    key={av.name}
                     className={`w-10 h-10 ${av.bg} rounded-full border-[2.5px] border-white flex items-center justify-center text-white text-sm font-bold`}
                     style={{ marginLeft: i > 0 ? '-14px' : 0, zIndex: avatars.length - i }}
+                    title={av.name}
                   >
                     {av.letter}
                   </div>
                 ))}
               </div>
               <div>
-                <p className="font-semibold text-slate-900">Three-person core team</p>
-                <p className="text-sm text-slate-500">Engineering, design and delivery</p>
+                <p className="font-semibold text-slate-900">{visibleTeam.length}-person core team</p>
+                <p className="text-sm text-slate-500">Product, engineering and design</p>
               </div>
             </div>
           </motion.div>

@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://serviwo.com/serviwo.png",
-        width: 1200,
-        height: 630,
+        width: 4000,
+        height: 1000,
         alt: "Contact Serviwo - AI & Full Stack Development Agency",
       },
     ],

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -19,6 +19,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const siteUrl = "https://serviwo.com";
 const siteName = "Serviwo - AI & Full Stack Development Agency";
 const siteDescription = "Software development agency specializing in AI document processing pipelines, LLM integrations (Claude API, OpenAI), enterprise CRM, healthcare SaaS, and full stack web platforms. 17 production projects delivered using Next.js, React, Node.js, NestJS, and cloud infrastructure.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1626" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -72,8 +81,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${siteUrl}/serviwo.png`,
-        width: 1200,
-        height: 630,
+        width: 4000,
+        height: 1000,
         alt: "Serviwo - AI & Full Stack Development Agency",
       },
     ],
