@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { EASE, Reveal } from '@/lib/motion';
+import { stages as STAGES } from '@/data/process';
 
 /**
  * How we work, as an expanding timeline rather than four static boxes.
@@ -17,74 +18,7 @@ import { EASE, Reveal } from '@/lib/motion';
  * a stacked accordion below `lg`.
  */
 
-type Stage = {
-  n: string;
-  title: string;
-  description: string;
-  gets: string[];
-  gate: string;
-  from: string;
-  to: string;
-  glow: string;
-};
 
-const STAGES: Stage[] = [
-  {
-    n: '01',
-    title: 'Discovery',
-    description:
-      'We understand your business goals, technical requirements, and user needs through detailed discussions — then turn them into a scope with agreed success criteria, so nobody is guessing what “done” means.',
-    gets: ['Scope & success criteria', 'Technical requirements', 'Delivery plan'],
-    gate: 'Agreed with you before any design starts',
-    from: '#38bdf8',
-    to: '#0369a1',
-    glow: 'rgba(56,189,248,0.30)',
-  },
-  {
-    n: '02',
-    title: 'Architecture',
-    description:
-      'We design the system architecture, data models and AI pipeline flows before writing any code. This is where the expensive mistakes get caught — while they are still cheap to fix.',
-    gets: ['System architecture', 'Data model', 'Pipeline & API design'],
-    gate: 'Reviewed and signed off before build',
-    from: '#a78bfa',
-    to: '#6d28d9',
-    glow: 'rgba(167,139,250,0.30)',
-  },
-  {
-    n: '03',
-    title: 'Development',
-    description:
-      'We build iteratively with regular demos and clean code practices, shipping in reviewable slices. You see progress continuously, not in one drop at the end.',
-    gets: ['Working increments', 'Regular demos', 'Daily progress updates'],
-    gate: 'Every slice demoed before the next begins',
-    from: '#34d399',
-    to: '#047857',
-    glow: 'rgba(52,211,153,0.30)',
-  },
-  {
-    n: '04',
-    title: 'QA & Review',
-    description:
-      'Thorough testing at every stage plus internal code review — the same standard whether it is an AI pipeline, a billing flow or a storefront.',
-    gets: ['Test coverage', 'Code review', 'Staging verification'],
-    gate: 'Nothing ships unverified',
-    from: '#fbbf24',
-    to: '#b45309',
-    glow: 'rgba(251,191,36,0.28)',
-  },
-  {
-    n: '05',
-    title: 'Launch & Support',
-    description:
-      'We deploy to production, monitor performance, and provide ongoing support as your platform grows — handing over something your team can actually maintain.',
-    gets: ['Production deployment', 'Monitoring', 'Ongoing support'],
-    gate: 'Documented and handed over properly',
-    from: '#fb923c',
-    to: '#c2410c',
-    glow: 'rgba(251,146,60,0.30)',
-  },
-];
 
 const DWELL = 5600;
 
@@ -189,7 +123,7 @@ export default function Process() {
                     key={s.n}
                     onClick={() => setActive(i)}
                     className="group flex flex-col items-center gap-2.5"
-                    aria-label={`Stage ${s.n}: ${s.title}`}
+                    aria-label={`Stage ${s.n}: ${s.label}`}
                     aria-current={i === active ? 'step' : undefined}
                   >
                     <span className="relative flex h-5 w-5 items-center justify-center">
@@ -213,7 +147,7 @@ export default function Process() {
                       className="hidden text-[11.5px] font-semibold transition-colors duration-300 sm:block"
                       style={{ color: i === active ? '#fff' : 'rgba(148,163,184,0.75)' }}
                     >
-                      {s.title}
+                      {s.label}
                     </span>
                   </button>
                 );
@@ -293,7 +227,7 @@ export default function Process() {
                           (on ? 'lg:block' : 'lg:hidden')
                         }
                       >
-                        {s.title}
+                        {s.label}
                       </h3>
 
                       {/* Mobile-only expand indicator */}
@@ -321,7 +255,7 @@ export default function Process() {
                           className="font-heading text-[15px] font-bold tracking-[0.02em] text-slate-400"
                           style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                         >
-                          {s.title}
+                          {s.label}
                         </span>
                       </div>
                     )}

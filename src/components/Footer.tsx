@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { FaGithub, FaLinkedin, FaUpwork, FaBehance } from 'react-icons/fa6';
 import { visibleTeam } from '@/data/team';
+import { pillarServices } from '@/data/services';
 
 const QUICK_LINKS = [
   { href: '#experience', label: 'Work' },
@@ -61,7 +62,7 @@ export default function Footer() {
       <div className="relative mx-auto max-w-site px-6 pb-10 pt-[72px]">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Identity */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Image
               src="/amazing.png"
               alt="Serviwo"
@@ -84,6 +85,26 @@ export default function Footer() {
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
+          </div>
+
+          {/* Services — pillar pages. Internal links from every page on the
+              site, which is what actually passes authority to them. */}
+          <div className="lg:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+              Services
+            </h4>
+            <ul className="mt-5 space-y-3">
+              {pillarServices.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/${s.slug}`}
+                    className="text-[15px] text-slate-400 transition-colors hover:text-sky-300"
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Navigate */}
@@ -156,7 +177,7 @@ export default function Footer() {
           </div>
 
           {/* The team, sourced from one place */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
               The team
             </h4>

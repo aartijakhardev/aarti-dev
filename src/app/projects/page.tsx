@@ -10,11 +10,11 @@ export const metadata: Metadata = {
     title: 'Our Projects | Serviwo',
     description:
       '17 production projects spanning AI pipelines, healthcare SaaS, enterprise CRM, and e-commerce. Built with modern full stack technologies.',
-    url: 'https://serviwo.com/projects',
+    url: 'https://www.serviwo.com/projects',
     type: 'website',
     images: [
       {
-        url: 'https://serviwo.com/serviwo.png',
+        url: 'https://www.serviwo.com/serviwo.png',
         width: 4000,
         height: 1000,
         alt: 'Serviwo Projects Portfolio',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: 'https://serviwo.com/projects',
+    canonical: 'https://www.serviwo.com/projects',
   },
 };
 

@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI & Full Stack Development Agency | Serviwo",
     description: "Software development agency building AI document processing pipelines, LLM-powered analytics, enterprise CRM, healthcare SaaS, and scalable web platforms. 17 production projects delivered.",
-    url: "https://serviwo.com",
+    url: "https://www.serviwo.com",
     type: "website",
     images: [
       {
-        url: "https://serviwo.com/serviwo.png",
+        url: "https://www.serviwo.com/serviwo.png",
         width: 4000,
         height: 1000,
         alt: "Serviwo - AI & Full Stack Development Agency",
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI & Full Stack Development Agency | Serviwo",
     description: "Building AI document processing pipelines, LLM-powered analytics, enterprise CRM, healthcare SaaS, and scalable web platforms.",
-    images: ["https://serviwo.com/serviwo.png"],
+    images: ["https://www.serviwo.com/serviwo.png"],
   },
   alternates: {
-    canonical: "https://serviwo.com",
+    canonical: "https://www.serviwo.com",
   },
 };
 
@@ -43,8 +43,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Serviwo",
-  url: "https://serviwo.com",
-  logo: "https://serviwo.com/serviwo.png",
+  url: "https://www.serviwo.com",
+  logo: "https://www.serviwo.com/serviwo.png",
   description:
     "Software development agency specializing in AI document processing pipelines, LLM integrations, enterprise CRM, healthcare SaaS, and full stack web platforms.",
   sameAs: [
@@ -130,8 +130,8 @@ const webSiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Serviwo",
-  url: "https://serviwo.com",
-  publisher: { "@type": "Organization", name: "Serviwo", url: "https://serviwo.com" },
+  url: "https://www.serviwo.com",
+  publisher: { "@type": "Organization", name: "Serviwo", url: "https://www.serviwo.com" },
 };
 
 export default function Home() {

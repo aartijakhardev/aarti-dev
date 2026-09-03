@@ -16,7 +16,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = "https://serviwo.com";
+const siteUrl = "https://www.serviwo.com";
 const siteName = "Serviwo - AI & Full Stack Development Agency";
 const siteDescription = "Software development agency specializing in AI document processing pipelines, LLM integrations (Claude API, OpenAI), enterprise CRM, healthcare SaaS, and full stack web platforms. 17 production projects delivered using Next.js, React, Node.js, NestJS, and cloud infrastructure.";
 

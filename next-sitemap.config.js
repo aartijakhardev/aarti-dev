@@ -1,61 +1,62 @@
+/**
+ * Sitemap generation.
+ *
+ * Paths are discovered from the built app rather than hardcoded, so a new
+ * page appears in the sitemap automatically. The previous config listed
+ * project ids as a literal array, which silently dropped anything added
+ * later.
+ *
+ * Canonical host is the www form — it must match the canonical tags and
+ * metadataBase in the app, or ranking signals get split across two hosts.
+ */
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: process.env.SITE_URL || 'https://serviwo.com',
-  generateRobotsTxt: true, // (optional) Generate robots.txt
-  generateIndexSitemap: false, // (optional) Generate index sitemap for large sites
-  exclude: ['/server-sitemap.xml'], // <= exclude here
+  siteUrl: process.env.SITE_URL || 'https://www.serviwo.com',
+  generateRobotsTxt: true,
+  generateIndexSitemap: false,
+  exclude: ['/server-sitemap.xml', '/api/*'],
   robotsTxtOptions: {
     policies: [
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/api/'],
       },
     ],
-    additionalSitemaps: [
-      'https://serviwo.com/sitemap.xml',
-    ],
+    additionalSitemaps: ['https://www.serviwo.com/sitemap.xml'],
   },
   changefreq: 'weekly',
   priority: 0.7,
   sitemapSize: 5000,
-  // Additional paths to include
-  additionalPaths: async (config) => {
-    const result = [];
-    
-    // Add custom paths with specific priorities
-    result.push({
-      loc: '/',
-      changefreq: 'daily',
-      priority: 1.0,
-      lastmod: new Date().toISOString(),
-    });
-    
-    result.push({
-      loc: '/contact',
-      changefreq: 'monthly',
-      priority: 0.8,
-      lastmod: new Date().toISOString(),
-    });
 
-    result.push({
-      loc: '/projects',
-      changefreq: 'weekly',
-      priority: 0.9,
+  /** Priority by page type: money pages above supporting pages. */
+  transform: async (config, path) => {
+    let priority = config.priority;
+    let changefreq = config.changefreq;
+
+    if (path === '/') {
+      priority = 1.0;
+      changefreq = 'weekly';
+    } else if (path.endsWith('-development')) {
+      // Service pillar pages — the pages we want to rank.
+      priority = 0.9;
+      changefreq = 'monthly';
+    } else if (path === '/projects') {
+      priority = 0.8;
+    } else if (path.startsWith('/projects/')) {
+      priority = 0.7;
+      changefreq = 'monthly';
+    } else if (path === '/contact') {
+      priority = 0.6;
+      changefreq = 'yearly';
+    }
+
+    return {
+      loc: path,
+      changefreq,
+      priority,
       lastmod: new Date().toISOString(),
-    });
-    
-    // Add project pages
-    const projectIds = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17'];
-    projectIds.forEach((id) => {
-      result.push({
-        loc: `/projects/${id}`,
-        changefreq: 'monthly',
-        priority: 0.7,
-        lastmod: new Date().toISOString(),
-      });
-    });
-    
-    return result;
+    };
   },
 };
-

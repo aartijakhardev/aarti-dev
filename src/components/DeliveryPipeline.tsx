@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EASE } from '@/lib/motion';
+import { stages as STAGES } from '@/data/process';
 
 /**
  * The hero centrepiece: how a Serviwo project runs from kickoff to launch.
@@ -16,57 +17,7 @@ import { EASE } from '@/lib/motion';
  * Content mirrors the Process section further down the page.
  */
 
-type Stage = {
-  n: string;
-  label: string;
-  title: string;
-  body: string;
-  deliverables: string[];
-  gate: string;
-};
 
-const STAGES: Stage[] = [
-  {
-    n: '01',
-    label: 'Discovery',
-    title: 'We map the problem before proposing a solution.',
-    body: 'Your goals, the technical constraints and what your users actually need — turned into a scope with agreed success criteria, so nobody is guessing what "done" means.',
-    deliverables: ['Scope & success criteria', 'Technical requirements', 'Delivery plan'],
-    gate: 'Agreed with you before any design starts',
-  },
-  {
-    n: '02',
-    label: 'Architecture',
-    title: 'System design on paper before a line of code.',
-    body: 'Data models, service boundaries, access control and AI pipeline flows are designed up front. This is where the expensive mistakes get caught — while they are still cheap.',
-    deliverables: ['System architecture', 'Data model', 'Pipeline & API design'],
-    gate: 'Reviewed and signed off before build',
-  },
-  {
-    n: '03',
-    label: 'Build',
-    title: 'Shipped in reviewable slices, with demos throughout.',
-    body: 'We build iteratively against the agreed architecture, with clean, typed code and a working demo at every milestone. You see progress continuously, not at the end.',
-    deliverables: ['Working increments', 'Regular demos', 'Daily progress updates'],
-    gate: 'Every slice demoed before the next begins',
-  },
-  {
-    n: '04',
-    label: 'QA & Review',
-    title: 'Tested and code-reviewed before it goes near production.',
-    body: 'Thorough testing at every stage plus internal code review — the same standard whether it is an AI pipeline, a billing flow or a storefront.',
-    deliverables: ['Test coverage', 'Code review', 'Staging verification'],
-    gate: 'Nothing ships unverified',
-  },
-  {
-    n: '05',
-    label: 'Launch & Support',
-    title: 'Deployed, monitored, and supported as you grow.',
-    body: 'We deploy to production, watch performance in the real world, and stay on for ongoing support — handing over something your team can actually maintain.',
-    deliverables: ['Production deployment', 'Monitoring', 'Ongoing support'],
-    gate: 'Documented and handed over properly',
-  },
-];
 
 const DWELL = 5200;
 
@@ -251,11 +202,11 @@ export default function DeliveryPipeline() {
               transition={{ duration: 0.42, ease: EASE }}
             >
               <h3 className="display text-[clamp(18px,2.1vw,23px)] text-ink">
-                {current.title}
+                {current.headline}
               </h3>
 
               <p className="mt-3.5 text-[14.5px] leading-[1.7] text-ink-2">
-                {current.body}
+                {current.description}
               </p>
 
               {/* What you actually get */}
@@ -263,7 +214,7 @@ export default function DeliveryPipeline() {
                 What you get
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {current.deliverables.map((d, i) => (
+                {current.gets.map((d, i) => (
                   <motion.span
                     key={d}
                     initial={{ opacity: 0, y: 8 }}

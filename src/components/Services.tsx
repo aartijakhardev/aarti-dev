@@ -6,63 +6,9 @@ import Link from 'next/link';
 import { projectsData } from '@/data/projectsData';
 import ProjectCover from './ProjectCover';
 import ProjectVisual, { type VisualKind } from './ProjectVisual';
+import { services, projectCountForService } from '@/data/services';
 
-const services = [
-  {
-    title: 'AI & LLM Integration',
-    visual: 'pipeline' as VisualKind,
-    desc: 'Production AI pipelines with Claude API, OpenAI, and Azure OpenAI',
-    features: ['Document Processing Pipelines', 'Natural Language Analytics', 'Structured Output Parsing', 'Hybrid AI + Deterministic'],
-    gradient: 'from-violet-600 to-violet-700',
-    projects: 3,
-    icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6" r="2.4" fill="#fff"/><circle cx="6" cy="16" r="2.4" fill="#fff"/><circle cx="18" cy="16" r="2.4" fill="#fff"/><path d="M12 8.4 6.3 14M12 8.4 17.7 14M8 16h8" stroke="#fff" strokeWidth="1.4"/></svg>,
-  },
-  {
-    title: 'Full Stack Development',
-    visual: 'stack' as VisualKind,
-    desc: 'End-to-end web applications with Next.js, React, Node.js, and NestJS',
-    features: ['Next.js & React', 'Node.js & NestJS', 'TypeScript', 'Multi-tenant SaaS'],
-    gradient: 'from-blue-600 to-blue-700',
-    projects: 17,
-    icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="3.6" rx="1.2" fill="#fff"/><rect x="4" y="10.2" width="16" height="3.6" rx="1.2" fill="#fff" opacity=".72"/><rect x="4" y="15.4" width="16" height="3.6" rx="1.2" fill="#fff" opacity=".46"/></svg>,
-  },
-  {
-    title: 'CRM & Enterprise',
-    visual: 'kanban' as VisualKind,
-    desc: 'Enterprise-grade CRM systems with visual pipelines and lead automation',
-    features: ['Lead Management', 'Sales Pipeline', 'Analytics Dashboard', 'Automated Workflows'],
-    gradient: 'from-green-600 to-green-700',
-    projects: 4,
-    icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 5h16l-6 7v7l-4-2.4V12L4 5z" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round"/></svg>,
-  },
-  {
-    title: 'Healthcare SaaS',
-    visual: 'roster' as VisualKind,
-    desc: 'Multi-tenant healthcare platforms with shift management and billing',
-    features: ['Shift Scheduling', 'Automated Invoicing', 'eSignature Workflows', 'Real-time Coordination'],
-    gradient: 'from-red-600 to-red-700',
-    projects: 2,
-    icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="10" y="4" width="4" height="16" rx="1.4" fill="#fff"/><rect x="4" y="10" width="16" height="4" rx="1.4" fill="#fff"/></svg>,
-  },
-  {
-    title: 'E-Commerce & POS',
-    visual: 'receipt' as VisualKind,
-    desc: 'Online stores with payment gateways and point-of-sale systems',
-    features: ['Stripe & Payment Gateways', 'Inventory Management', 'GST Billing', 'SEO Optimized'],
-    gradient: 'from-orange-600 to-orange-700',
-    projects: 4,
-    icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="20" r="1.5" fill="#fff"/><circle cx="18" cy="20" r="1.5" fill="#fff"/><path d="M3 3h2l3.6 11.4a1.5 1.5 0 0 0 1.4 1h7a1.5 1.5 0 0 0 1.4-1L20 7H7" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-  },
-  {
-    title: 'Backend & Infrastructure',
-    visual: 'infra' as VisualKind,
-    desc: 'Scalable APIs, job orchestration, and cloud deployment',
-    features: ['Hatchet Orchestration', 'Docker & Redis', 'Supabase & MongoDB', 'Microservices'],
-    gradient: 'from-slate-600 to-slate-700',
-    projects: 17,
-    icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="2.8" stroke="#fff" strokeWidth="1.5"/><path d="M5 6v12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6" stroke="#fff" strokeWidth="1.5"/><path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" stroke="#fff" strokeWidth="1.5"/></svg>,
-  },
-];
+
 
 const featuredIds = ['1', '2', '3', '4', '5', '8'];
 const featuredProjects = projectsData.filter((p) => featuredIds.includes(p.id));
@@ -108,11 +54,11 @@ export default function Services() {
               {/* Live vignette of the thing this service produces */}
               <div className="relative h-[132px] overflow-hidden">
                 <ProjectVisual
-                  kind={service.visual}
+                  kind={service.visual as VisualKind}
                   active={hoveredService === service.title}
                 />
                 <span className="absolute right-3 top-3 z-10 rounded-lg bg-black/35 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
-                  {service.projects} projects
+                  {projectCountForService(service)} projects
                 </span>
               </div>
 
@@ -144,10 +90,10 @@ export default function Services() {
                   ))}
                 </ul>
                 <Link
-                  href="/contact"
+                  href={service.slug ? `/${service.slug}` : '/contact'}
                   className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-hairline bg-surface-subtle py-3 text-sm font-semibold text-ink-2 transition-all duration-300 hover:border-[var(--line-brand)] hover:bg-[var(--brand-tint)] hover:text-[var(--brand-deeper)]"
                 >
-                  Discuss this
+                  {service.slug ? 'Learn more' : 'Discuss this'}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-0.5">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
