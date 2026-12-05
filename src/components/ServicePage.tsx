@@ -261,8 +261,19 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
             <Link href="/contact" className="btn-primary">
               Start your project
             </Link>
-            <a href={`mailto:${site.email}`} className="btn-ghost">
+            <a href={site.emailHref} className="btn-ghost">
               {site.email}
+            </a>
+            <a href={site.phoneHref} className="btn-ghost">
+              {site.phone}
+            </a>
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              WhatsApp
             </a>
           </div>
         </div>

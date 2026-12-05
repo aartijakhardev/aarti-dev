@@ -5,10 +5,11 @@ import nodemailer from 'nodemailer';
  * Contact form endpoint.
  *
  * The site previously simulated submission client-side, so every enquiry was
- * lost. This actually delivers, using the Gmail SMTP credentials already
- * configured in the environment.
+ * lost. This actually delivers, using the SMTP credentials configured in the
+ * environment (the serviwo.com mailbox on GoDaddy).
  *
- * Required env vars: GMAIL_USER, GMAIL_APP_PASSWORD, CONTACT_EMAIL.
+ * Required env vars: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, CONTACT_TO.
+ * Optional: SMTP_SECURE ('true' for port 465), MAIL_FROM (display name/address).
  */
 
 /** Submitted values are interpolated into HTML — escape them. */
@@ -59,9 +60,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Message is too long.' }, { status: 400 });
   }
 
-  const { GMAIL_USER, GMAIL_APP_PASSWORD, CONTACT_EMAIL } = process.env;
+  const {
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_SECURE,
+    SMTP_USER,
+    SMTP_PASSWORD,
+    CONTACT_TO,
+    MAIL_FROM,
+  } = process.env;
 
-  if (!GMAIL_USER || !GMAIL_APP_PASSWORD || !CONTACT_EMAIL) {
+  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASSWORD || !CONTACT_TO) {
     // Fail loudly in the log, quietly to the visitor.
     console.error('Contact form: missing SMTP environment variables.');
     return NextResponse.json(
@@ -70,9 +79,13 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const port = Number(SMTP_PORT);
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+    host: SMTP_HOST,
+    port,
+    // Explicit flag wins; otherwise 465 implies SSL, everything else STARTTLS.
+    secure: SMTP_SECURE ? SMTP_SECURE === 'true' : port === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
   });
 
   const subject = projectType
@@ -81,8 +94,14 @@ export async function POST(req: NextRequest) {
 
   try {
     await transporter.sendMail({
-      from: `"${singleLine(fullName, 60).replace(/"/g, '')}" <${GMAIL_USER}>`,
-      to: CONTACT_EMAIL,
+      // The From address must be the authenticated mailbox or GoDaddy rejects
+      // it; we show the enquirer's name and keep their address as reply-to.
+      from: {
+        name: singleLine(fullName, 60).replace(/"/g, '') || 'Serviwo website',
+        address: SMTP_USER,
+      },
+      sender: MAIL_FROM || SMTP_USER,
+      to: CONTACT_TO,
       replyTo: email,
       subject,
       text: `${fullName} <${email}>\n${projectType ? `Interested in: ${projectType}\n` : ''}\n${message}`,

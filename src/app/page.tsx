@@ -10,6 +10,7 @@ import Team from "@/components/Team";
 import CTA from "@/components/CTA";
 import type { Metadata } from "next";
 import { visibleTeam } from "@/data/team";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "AI & Full Stack Development Agency | Serviwo",
@@ -77,6 +78,15 @@ const jsonLd = {
   address: {
     "@type": "PostalAddress",
     addressCountry: "IN",
+  },
+  email: site.email,
+  telephone: site.phone,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: site.phone,
+    email: site.email,
+    availableLanguage: ["English", "Hindi"],
   },
   knowsAbout: [
     "AI Document Processing",

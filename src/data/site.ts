@@ -12,10 +12,11 @@ export const site = {
   /** Kept separate: metadataBase and canonical must agree on the www form. */
   domain: 'serviwo.com',
   tagline: 'AI & Full Stack Development Agency',
-  email: 'aarti.jakhar.dev@gmail.com',
-  phone: '+91 7877 265097',
-  phoneHref: 'tel:+917877265097',
-  whatsapp: 'https://wa.me/917877265097',
+  email: 'hello@serviwo.com',
+  emailHref: 'mailto:hello@serviwo.com',
+  phone: '+91 78520 81962',
+  phoneHref: 'tel:+917852081962',
+  whatsapp: 'https://wa.me/917852081962',
   /** City is used in page copy. No LocalBusiness schema until a verified
    *  Google Business Profile exists — publishing unverified NAP data is
    *  worse than publishing none. */
