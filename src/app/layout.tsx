@@ -3,7 +3,6 @@ import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import OceanBackground from "@/components/OceanBackground";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -116,7 +115,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}>
       <body className="font-body antialiased">
-        <OceanBackground />
         <Navbar />
         <main className="min-h-screen">
           {children}

@@ -25,7 +25,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
         className="px-6 pb-16 pt-32"
         style={{
           background:
-            'radial-gradient(900px 500px at 20% -10%, rgba(56,189,248,.12), transparent 60%)',
+            'radial-gradient(900px 500px at 20% -10%, rgba(2,132,199,.10), transparent 60%), linear-gradient(180deg, #ffffff 0%, #f7fafc 100%)',
         }}
       >
         <div className="mx-auto max-w-site">
@@ -61,7 +61,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Capabilities */}
-      <section className="section-y px-6">
+      <section className="section-y bg-white px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -122,7 +122,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Audience */}
-      <section className="section-y px-6">
+      <section className="section-y bg-white px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -191,7 +191,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       )}
 
       {/* Process */}
-      <section className="section-y px-6">
+      <section className="section-y bg-white px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -243,7 +243,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Close */}
-      <section className="section-y px-6">
+      <section className="section-y bg-white px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display max-w-[18ch] text-ink"

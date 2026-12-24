@@ -182,9 +182,9 @@ function ContactFormInner() {
                   type="text"
                   placeholder="FULL NAME"
                   {...register('fullName', { required: 'Name is required' })}
-                  className={`w-full px-4 md:px-6 py-3 md:py-4 bg-white/5 text-white border-2 ${
-                    errors.fullName ? 'border-red-500' : 'border-white/10'
-                  } rounded-xl focus:outline-none focus:border-primary-400 transition-colors placeholder-slate-400 text-sm md:text-base`}
+                  className={`w-full px-4 md:px-6 py-3 md:py-4 bg-gray-100 border-2 ${
+                    errors.fullName ? 'border-red-500' : 'border-transparent'
+                  } rounded-xl focus:outline-none focus:border-primary-500 transition-colors placeholder-gray-400 text-sm md:text-base`}
                 />
                 {errors.fullName && (
                   <p className="mt-1 text-sm text-red-500">{errors.fullName.message}</p>
@@ -202,9 +202,9 @@ function ContactFormInner() {
                       message: 'Invalid email address',
                     },
                   })}
-                  className={`w-full px-4 md:px-6 py-3 md:py-4 bg-white/5 text-white border-2 ${
-                    errors.email ? 'border-red-500' : 'border-white/10'
-                  } rounded-xl focus:outline-none focus:border-primary-400 transition-colors placeholder-slate-400 text-sm md:text-base`}
+                  className={`w-full px-4 md:px-6 py-3 md:py-4 bg-gray-100 border-2 ${
+                    errors.email ? 'border-red-500' : 'border-transparent'
+                  } rounded-xl focus:outline-none focus:border-primary-500 transition-colors placeholder-gray-400 text-sm md:text-base`}
                 />
                 {errors.email && (
                   <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
@@ -216,9 +216,9 @@ function ContactFormInner() {
                   placeholder="MESSAGE"
                   rows={5}
                   {...register('message', { required: 'Message is required' })}
-                  className={`w-full px-4 md:px-6 py-3 md:py-4 bg-white/5 text-white border-2 ${
-                    errors.message ? 'border-red-500' : 'border-white/10'
-                  } rounded-xl focus:outline-none focus:border-primary-400 transition-colors placeholder-slate-400 resize-none text-sm md:text-base md:rows-6`}
+                  className={`w-full px-4 md:px-6 py-3 md:py-4 bg-gray-100 border-2 ${
+                    errors.message ? 'border-red-500' : 'border-transparent'
+                  } rounded-xl focus:outline-none focus:border-primary-500 transition-colors placeholder-gray-400 resize-none text-sm md:text-base md:rows-6`}
                 />
                 {errors.message && (
                   <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>

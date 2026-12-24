@@ -11,15 +11,13 @@
   },
   "dependencies": {
     "@types/nodemailer": "^8.0.1",
-    "@types/three": "^0.188.0",
     "framer-motion": "^11.3.28",
     "next": "14.2.5",
     "nodemailer": "^9.0.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.52.2",
-    "react-icons": "^5.2.1",
-    "three": "^0.188.0"
+    "react-icons": "^5.2.1"
   },
   "devDependencies": {
     "@types/node": "^20",

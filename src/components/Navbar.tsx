@@ -85,25 +85,25 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4">
+    <nav className="fixed inset-x-0 top-0 z-50">
       <div
-        className="mx-auto max-w-site overflow-hidden rounded-2xl transition-all duration-500"
+        className="transition-all duration-500"
         style={{
-          background: lifted ? 'rgba(8,20,40,0.42)' : 'rgba(8,20,40,0.22)',
-          backdropFilter: 'blur(22px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
-          border: '1px solid ' + (lifted ? 'rgba(125,211,252,0.22)' : 'rgba(125,211,252,0.12)'),
-          boxShadow: lifted ? '0 18px 44px -24px rgba(0,0,0,0.85)' : '0 12px 34px -26px rgba(0,0,0,0.6)',
+          background: lifted ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0.55)',
+          backdropFilter: 'blur(20px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+          borderBottom: '1px solid ' + (lifted ? 'var(--line)' : 'transparent'),
+          boxShadow: lifted ? 'var(--shadow-sm)' : 'none',
         }}
       >
-        <div className="flex h-[66px] items-center justify-between px-5 sm:px-7">
+        <div className="mx-auto flex h-[68px] max-w-site items-center justify-between px-6">
           <Link href="/" className="flex items-center" aria-label="Serviwo home">
             <Image
               src="/serviwo.png"
               alt="Serviwo"
               width={280}
               height={80}
-              className="h-[34px] w-auto"
+              className="h-[26px] w-auto"
               priority
             />
           </Link>
@@ -180,7 +180,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.28, ease: EASE }}
-            className="mt-2 overflow-hidden rounded-2xl border border-hairline bg-white/[.98] backdrop-blur-xl md:hidden"
+            className="border-b border-hairline bg-white/[.98] backdrop-blur-xl md:hidden"
           >
             <div className="px-6 py-3 pb-6">
               {navLinks.map((link, i) => (

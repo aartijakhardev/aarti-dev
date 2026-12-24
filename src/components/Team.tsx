@@ -384,7 +384,7 @@ export default function Team() {
   if (visibleTeam.length === 0) return null;
 
   return (
-    <section id="team" className="section-y relative overflow-hidden px-6">
+    <section id="team" className="section-y relative overflow-hidden bg-white px-6">
       <div
         className="pointer-events-none absolute right-[-10%] top-[8%] h-[540px] w-[540px] rounded-full"
         style={{ background: 'radial-gradient(circle, rgba(56,189,248,.11), transparent 62%)' }}

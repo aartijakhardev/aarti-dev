@@ -12,7 +12,7 @@ import {
 
 export default function TechStack() {
   return (
-    <section className="py-[100px] px-6 relative overflow-hidden">
+    <section className="bg-gray-900 py-[100px] px-6 relative overflow-hidden">
       <div className="absolute -top-[120px] -right-[80px] w-[520px] h-[520px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(56,189,248,.10), transparent 62%)' }} />
 
       <div className="max-w-[1080px] mx-auto relative">

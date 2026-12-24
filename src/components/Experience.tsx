@@ -138,7 +138,7 @@ export default function Experience() {
     <section
       id="experience"
       className="relative overflow-hidden"
-      style={{ background: 'transparent', padding: '70px 24px 110px' }}
+      style={{ background: 'linear-gradient(180deg, #ffffff, #f6f9fc)', padding: '70px 24px 110px' }}
     >
       <div className="absolute top-[6%] -left-[6%] w-[420px] h-[420px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(56,189,248,.10), transparent 62%)' }} />
 

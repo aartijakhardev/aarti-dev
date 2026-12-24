@@ -51,7 +51,7 @@ export default function Testimonials() {
     <section
       id="reviews"
       className="section-y relative overflow-hidden px-6"
-      style={{ background: 'transparent' }}
+      style={{ background: 'var(--bg-subtle)' }}
     >
       <div
         className="pointer-events-none absolute left-[-8%] top-[12%] h-[460px] w-[460px] rounded-full"
