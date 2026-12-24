@@ -104,18 +104,24 @@ export function RevealWords({
 
 /* ─────────────────────────────── Counter ────────────────────────────────── */
 
-/** Counts a figure up when it scrolls into view. Honours reduced motion. */
+/**
+ * Counts a figure up when it scrolls into view. Honours reduced motion.
+ * When the figure lands it drops a ring into the liquid ground beneath it.
+ */
 export function Counter({
   to,
   suffix = '',
   prefix = '',
   duration = 1500,
+  delay = 0,
   className,
 }: {
   to: number;
   suffix?: string;
   prefix?: string;
   duration?: number;
+  /** Milliseconds to wait before counting, so a row of figures lands in turn. */
+  delay?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -131,14 +137,25 @@ export function Counter({
     let raf = 0;
     let start: number | null = null;
     const tick = (ts: number) => {
-      if (start === null) start = ts;
-      const p = Math.min((ts - start) / duration, 1);
+      if (start === null) start = ts + delay;
+      const p = Math.min(Math.max((ts - start) / duration, 0), 1);
       setN(Math.round((1 - Math.pow(1 - p, 4)) * to));
-      if (p < 1) raf = requestAnimationFrame(tick);
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      window.dispatchEvent(
+        new CustomEvent('liquid:ring', {
+          detail: { x: r.left + r.width / 2, y: r.top + r.height / 2, strength: 1.4 },
+        })
+      );
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration]);
+  }, [inView, to, duration, delay]);
 
   return (
     <span ref={ref} className={`tnum ${className ?? ''}`}>

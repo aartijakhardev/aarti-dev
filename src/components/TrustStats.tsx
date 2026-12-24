@@ -57,7 +57,7 @@ export default function TrustStats() {
               className="display brand-gradient"
               style={{ fontSize: 'clamp(34px, 4vw, 48px)' }}
             >
-              <Counter to={stat.value} suffix={stat.suffix} />
+              <Counter to={stat.value} suffix={stat.suffix} delay={i * 220} />
             </div>
             <div className="mt-1.5 text-[14px] font-semibold text-ink">
               {stat.label}
