@@ -138,7 +138,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             <div className="grid lg:grid-cols-2 gap-8">
               {Object.entries(project.coreFeatures).map(([role, features]) => (
                 <div key={role} className="card-clear rounded-2xl shadow-lg overflow-hidden">
-                  <div className="bg-gradient-to-r from-primary-500 to-primary-600 p-6 text-white">
+                  <div className="border-b border-hairline p-6 text-ink" style={{ background: 'var(--bg-subtle)' }}>
                     <div className="flex items-center space-x-3">
                       {roleIcons[role as keyof typeof roleIcons]}
                       <h3 className="text-2xl font-bold">{role}</h3>
@@ -212,7 +212,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="bg-gradient-to-r from-primary-50 to-blue-50 rounded-2xl shadow-lg p-8 mb-12"
+            className="card-clear rounded-2xl shadow-lg p-8 mb-12"
           >
             <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Key Highlights</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -231,7 +231,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.0 }}
-          className="bg-gradient-to-r from-primary-600 to-blue-600 rounded-2xl shadow-lg p-8 text-center text-white mb-6"
+          className="cta-glass rounded-2xl p-8 text-center text-white mb-6"
         >
           <h2 className="text-3xl font-bold mb-4">Interested in a Similar Solution?</h2>
           <p className="text-xl mb-6 opacity-90">

@@ -678,3 +678,14 @@ html.intro.intro-nav body > nav {
     transform: none;
   }
 }
+
+/* Brand-blue text utilities lift a step on the dark ground */
+html.dark .text-primary-600,
+html.dark .hover\:text-primary-700:hover {
+  color: #38bdf8 !important;
+}
+
+/* An outline button on a blue or dark panel keeps white text in both themes */
+html.dark .btn-clear-light {
+  color: #fff !important;
+}
