@@ -419,6 +419,80 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       img.src = LOGO_SRC;
     }
 
+    // ---- The page touches the surface --------------------------------------
+    // Three things besides the pointer disturb the liquid: scrolling pushes it
+    // along, buttons and cards send a ring out from under themselves, and any
+    // component can ask for a ring with a "liquid:ring" window event carrying
+    // { x, y, strength } in viewport pixels.
+    const BUTTONS = ".btn-clear, .btn-clear-light, .btn-primary, .btn-ghost";
+    const CARDS = ".card-clear, .surface";
+    const rings = [];
+    let scrollBy = 0;
+    let lastScrollY = window.scrollY;
+    let column = 0;
+    let lastHover = null;
+    let lastHoverAt = 0;
+    function queueRing(clientX, clientY, strength, radius) {
+      if (rings.length > 8) return;
+      const rect = canvas.getBoundingClientRect();
+      rings.push([
+        ((clientX - rect.left) / rect.width) * aspect,
+        1 - (clientY - rect.top) / rect.height,
+        strength,
+        radius,
+      ]);
+    }
+    function onScroll() {
+      scrollBy += window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+    }
+    function onOver(ev) {
+      if (ev.pointerType !== "mouse" || !ev.target.closest) return;
+      const button = ev.target.closest(BUTTONS);
+      const el = button || ev.target.closest(CARDS);
+      if (!el || el === lastHover) return;
+      lastHover = el;
+      const now = performance.now();
+      if (now - lastHoverAt < 140) return;
+      lastHoverAt = now;
+      if (button) {
+        // A button answers from its own centre.
+        const r = button.getBoundingClientRect();
+        queueRing(r.left + r.width / 2, r.top + r.height / 2, 1.0, 0.065);
+      } else {
+        // A card answers from where the pointer came in, more softly.
+        queueRing(ev.clientX, ev.clientY, 0.6, 0.07);
+      }
+    }
+    function onOut(ev) {
+      if (lastHover && !(ev.relatedTarget && lastHover.contains(ev.relatedTarget))) lastHover = null;
+    }
+    function onPress(ev) {
+      if (!ev.target.closest || !ev.target.closest("a, button")) return;
+      queueRing(ev.clientX, ev.clientY, 1.5, 0.075);
+    }
+    function onRing(ev) {
+      const d = ev.detail || {};
+      if (typeof d.x !== "number" || typeof d.y !== "number") return;
+      queueRing(d.x, d.y, typeof d.strength === "number" ? d.strength : 1.0, 0.075);
+    }
+    function touchSurface(dt) {
+      if (Math.abs(scrollBy) > 1.5) {
+        // Scrolling down moves the page up, and the liquid goes with it. One
+        // stroke a frame, each in a different column, at a capped strength.
+        const speed = scrollBy / H / dt;
+        const push = Math.max(-0.3, Math.min(0.3, speed * 0.08));
+        column += 1;
+        const x = aspect * (0.1 + 0.8 * ((column * 0.618) % 1));
+        const y = 0.2 + 0.6 * ((column * 0.381) % 1);
+        splat([x, y], [x, y + Math.sign(push) * 0.18], [0, push], 0.09, 0);
+        scrollBy = 0;
+      }
+      for (const [x, y, strength, radius] of rings.splice(0, 3)) {
+        splat([x, y], [x, y], [strength, 0], radius, 1);
+      }
+    }
+
     function runIntro(t, dt) {
       if (!intro.ready) {
         // The wordmark did not arrive in time: do not keep the visitor waiting.
@@ -549,6 +623,13 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       }
       if (intro) {
         // Nothing else disturbs the surface while the entrance plays.
+        rings.length = 0;
+        scrollBy = 0;
+      } else {
+        touchSurface(dt);
+      }
+      if (intro) {
+        // The idle strokes wait too.
       } else if (signal.current !== seenSignal) {
         seenSignal = signal.current;
         sweep = { k: 0, phase: Math.random() * 6.28, back: Math.random() < 0.5, last: null };
@@ -658,7 +739,14 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     });
     io.observe(canvas);
     document.addEventListener("visibilitychange", play);
-    if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
+    if (!reduced) {
+      window.addEventListener("pointermove", onPointer, { passive: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("liquid:ring", onRing);
+      document.addEventListener("pointerover", onOver, { passive: true });
+      document.addEventListener("pointerout", onOut, { passive: true });
+      document.addEventListener("pointerdown", onPress, { passive: true });
+    }
     resize();
     play();
 
@@ -672,6 +760,11 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       themeWatch.disconnect();
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("liquid:ring", onRing);
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("pointerout", onOut);
+      document.removeEventListener("pointerdown", onPress);
       // Free the pieces but keep the context: a remount reuses the same canvas.
       for (const t of targets) {
         gl.deleteTexture(t.tex);
