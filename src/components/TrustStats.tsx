@@ -39,13 +39,13 @@ const stats = [
 
 export default function TrustStats() {
   return (
-    <section className="relative bg-white px-6">
+    <section className="relative px-6">
       <motion.div
         initial={{ opacity: 0, y: 44 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: EASE }}
-        className="mx-auto grid max-w-site -translate-y-[52px] grid-cols-2 gap-y-6 rounded-4xl border border-hairline bg-white/95 px-5 py-10 backdrop-blur-xl md:grid-cols-4"
+        className="mx-auto grid max-w-site -translate-y-[52px] grid-cols-2 gap-y-6 card-clear rounded-4xl px-5 py-10 md:grid-cols-4"
         style={{ boxShadow: 'var(--shadow-xl)' }}
       >
         {stats.map((stat, i) => (

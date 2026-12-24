@@ -59,8 +59,8 @@ const avatars = visibleTeam.map((m) => ({
 
 export default function AboutUs() {
   return (
-    <section id="about" className="bg-white" style={{ padding: '100px 24px' }}>
-      <div className="max-w-[1180px] mx-auto">
+    <section id="about" style={{ padding: '100px 24px' }}>
+      <div className="max-w-site mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left */}
           <motion.div
@@ -119,7 +119,7 @@ export default function AboutUs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-                className="flex items-start gap-5 bg-slate-50 border border-[#e9eef4] rounded-[16px] p-6 hover:shadow-[0_16px_36px_-24px_rgba(15,23,42,0.3)] hover:-translate-y-0.5 transition-all duration-200"
+                className="flex items-start gap-5 bg-transparent border border-[#e9eef4] rounded-[16px] p-6 hover:shadow-[0_16px_36px_-24px_rgba(15,23,42,0.3)] hover:-translate-y-0.5 transition-all duration-200"
               >
                 <div className={`flex-none w-12 h-12 rounded-[12px] bg-gradient-to-br ${role.gradient} flex items-center justify-center shadow-md`}>
                   {role.icon}

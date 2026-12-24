@@ -17,8 +17,8 @@ export default function Services() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [hoveredService, setHoveredService] = useState<string | null>(null);
   return (
-    <section id="services" className="relative overflow-hidden" style={{ background: '#f6f9fc', padding: '100px 24px 110px' }}>
-      <div className="max-w-[1180px] mx-auto relative">
+    <section id="services" className="relative overflow-hidden" style={{ background: 'transparent', padding: '100px 24px 110px' }}>
+      <div className="max-w-site mx-auto relative">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -129,7 +129,7 @@ export default function Services() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               onMouseEnter={() => setHovered(project.id)}
               onMouseLeave={() => setHovered(null)}
-              className="bg-white rounded-[20px] shadow-[0_20px_40px_-28px_rgba(15,23,42,0.22)] overflow-hidden hover:-translate-y-1 hover:shadow-[0_28px_50px_-24px_rgba(15,23,42,0.32)] transition-all duration-200"
+              className="card-clear rounded-[20px] shadow-[0_20px_40px_-28px_rgba(15,23,42,0.22)] overflow-hidden hover:-translate-y-1 hover:shadow-[0_28px_50px_-24px_rgba(15,23,42,0.32)] transition-all duration-200"
             >
               <div className="relative overflow-hidden">
                 <ProjectCover visual={project.visual as VisualKind} category={project.category} active={hovered === project.id} />
@@ -157,7 +157,7 @@ export default function Services() {
                 </div>
                 <Link
                   href={`/projects/${project.id}`}
-                  className="block w-full text-center bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors"
+                  className="btn-clear block w-full text-center bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors"
                 >
                   View Details
                 </Link>
@@ -169,7 +169,7 @@ export default function Services() {
         <div className="text-center">
           <Link
             href="/projects"
-            className="inline-block bg-primary-600 hover:bg-primary-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_10px_28px_-10px_rgba(2,132,199,0.55)] hover:-translate-y-0.5 transition-all"
+            className="btn-clear inline-block bg-primary-600 hover:bg-primary-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-[0_10px_28px_-10px_rgba(2,132,199,0.55)] hover:-translate-y-0.5 transition-all"
           >
             View All 17 Projects
           </Link>

@@ -30,8 +30,8 @@ export default function ProjectsListClient({ projects }: { projects: Project[] }
       : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section className="pt-24 pb-20 bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pt-24 pb-20 min-h-screen">
+      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Our Projects
@@ -48,8 +48,8 @@ export default function ProjectsListClient({ projects }: { projects: Project[] }
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                 activeCategory === cat
-                  ? 'bg-primary-600 text-white shadow-lg'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  ? 'btn-clear btn-on bg-primary-600 text-white shadow-lg'
+                  : 'bg-transparent text-gray-600 hover:bg-gray-100 border border-gray-200'
               }`}
             >
               {cat}
@@ -67,7 +67,7 @@ export default function ProjectsListClient({ projects }: { projects: Project[] }
               whileHover={{ scale: 1.02, y: -5 }}
               onMouseEnter={() => setHovered(project.id)}
               onMouseLeave={() => setHovered(null)}
-              className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+              className="card-clear rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
             >
               <div className="relative overflow-hidden">
                 <ProjectCover visual={project.visual as VisualKind} category={project.category} active={hovered === project.id} />
@@ -114,7 +114,7 @@ export default function ProjectsListClient({ projects }: { projects: Project[] }
 
                 <Link
                   href={`/projects/${project.id}`}
-                  className="block w-full bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 text-sm text-center"
+                  className="btn-clear block w-full bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 text-sm text-center"
                 >
                   View Details
                 </Link>

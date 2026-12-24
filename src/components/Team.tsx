@@ -18,28 +18,28 @@ const ACCENTS: Record<
     to: '#4338ca',
     solid: '#4f46e5',
     tint: 'rgba(79,70,229,0.10)',
-    soft: '#eef0fe',
+    soft: 'rgba(99,102,241,0.12)',
   },
   blue: {
     from: '#38bdf8',
     to: '#0369a1',
     solid: '#0284c7',
     tint: 'rgba(2,132,199,0.10)',
-    soft: '#e8f4fd',
+    soft: 'rgba(14,165,233,0.12)',
   },
   violet: {
     from: '#a78bfa',
     to: '#6d28d9',
     solid: '#7c3aed',
     tint: 'rgba(124,58,237,0.10)',
-    soft: '#f1ecfe',
+    soft: 'rgba(124,58,237,0.12)',
   },
   teal: {
     from: '#2dd4bf',
     to: '#0f766e',
     solid: '#0d9488',
     tint: 'rgba(13,148,136,0.10)',
-    soft: '#e6faf7',
+    soft: 'rgba(20,184,166,0.13)',
   },
 };
 
@@ -273,7 +273,7 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${member.name} on ${l.label}`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-white text-ink-3 transition-all duration-300 hover:-translate-y-0.5"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-transparent text-ink-3 transition-all duration-300 hover:-translate-y-0.5"
                   style={{ boxShadow: 'var(--shadow-xs)' }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.color = a.solid;
@@ -300,7 +300,7 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
 
           <p
             className="mt-4 rounded-lg px-3 py-2 text-[13px] font-semibold leading-snug"
-            style={{ background: a.soft, color: a.solid }}
+            style={{ background: a.soft, color: `color-mix(in srgb, ${a.solid} 62%, var(--ink))` }}
           >
             {member.focus}
           </p>
@@ -384,7 +384,7 @@ export default function Team() {
   if (visibleTeam.length === 0) return null;
 
   return (
-    <section id="team" className="section-y relative overflow-hidden bg-white px-6">
+    <section id="team" className="section-y relative overflow-hidden px-6">
       <div
         className="pointer-events-none absolute right-[-10%] top-[8%] h-[540px] w-[540px] rounded-full"
         style={{ background: 'radial-gradient(circle, rgba(56,189,248,.11), transparent 62%)' }}

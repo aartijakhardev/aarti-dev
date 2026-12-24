@@ -35,10 +35,10 @@ interface ProjectDetailClientProps {
 
 export default function ProjectDetailClient({ project }: ProjectDetailClientProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <div className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Column - Information */}
             <motion.div
@@ -63,7 +63,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-semibold transition-all flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl"
+                  className="btn-clear bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-semibold transition-all flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl"
                 >
                   <FaExternalLinkAlt />
                   <span>Live Demo</span>
@@ -99,7 +99,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
       </div>
 
       {/* Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         <Link
           href="/"
           className="inline-flex items-center text-primary-600 hover:text-primary-700 font-semibold transition-all"
@@ -109,7 +109,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
         </Link>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Stats Grid */}
         <motion.div
@@ -119,7 +119,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           className="grid md:grid-cols-5 gap-6 mb-12"
         >
           {Object.entries(project.stats).map(([key, value]) => (
-            <div key={key} className="bg-white rounded-2xl shadow-lg p-6 text-center">
+            <div key={key} className="card-clear rounded-2xl shadow-lg p-6 text-center">
               <div className="font-bold text-3xl text-primary-600 mb-2">{value}</div>
               <div className="text-gray-600 capitalize font-semibold">{key.replace(/([A-Z])/g, ' $1').trim()}</div>
             </div>
@@ -137,8 +137,8 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Core Features by User Role</h2>
             <div className="grid lg:grid-cols-2 gap-8">
               {Object.entries(project.coreFeatures).map(([role, features]) => (
-                <div key={role} className="bg-white rounded-2xl shadow-lg overflow-hidden">
-                  <div className="bg-gradient-to-r from-primary-500 to-primary-600 p-6 text-white">
+                <div key={role} className="card-clear rounded-2xl shadow-lg overflow-hidden">
+                  <div className="border-b border-hairline p-6 text-ink" style={{ background: 'var(--bg-subtle)' }}>
                     <div className="flex items-center space-x-3">
                       {roleIcons[role as keyof typeof roleIcons]}
                       <h3 className="text-2xl font-bold">{role}</h3>
@@ -166,7 +166,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="bg-white rounded-2xl shadow-lg p-8 mb-12"
+            className="card-clear rounded-2xl shadow-lg p-8 mb-12"
           >
             <div className="flex items-center space-x-3 mb-6">
               <FaDesktop className="text-3xl text-blue-500" />
@@ -189,7 +189,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="bg-white rounded-2xl shadow-lg p-8 mb-12"
+            className="card-clear rounded-2xl shadow-lg p-8 mb-12"
           >
             <div className="flex items-center space-x-3 mb-6">
               <FaCog className="text-3xl text-purple-500" />
@@ -212,7 +212,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="bg-gradient-to-r from-primary-50 to-blue-50 rounded-2xl shadow-lg p-8 mb-12"
+            className="card-clear rounded-2xl shadow-lg p-8 mb-12"
           >
             <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Key Highlights</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -231,7 +231,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.0 }}
-          className="bg-gradient-to-r from-primary-600 to-blue-600 rounded-2xl shadow-lg p-8 text-center text-white mb-6"
+          className="cta-glass rounded-2xl p-8 text-center text-white mb-6"
         >
           <h2 className="text-3xl font-bold mb-4">Interested in a Similar Solution?</h2>
           <p className="text-xl mb-6 opacity-90">
@@ -239,7 +239,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           </p>
           <Link
             href="/contact"
-            className="bg-white text-primary-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl inline-block"
+            className="btn-clear-light bg-white text-primary-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl inline-block"
           >
             Get Started Today
           </Link>

@@ -3,6 +3,7 @@ import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LiquidGround from "@/components/LiquidGround";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -19,6 +20,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const siteUrl = "https://www.serviwo.com";
 const siteName = "Serviwo - AI & Full Stack Development Agency";
 const siteDescription = "Software development agency specializing in AI document processing pipelines, LLM integrations (Claude API, OpenAI), enterprise CRM, healthcare SaaS, and full stack web platforms. 17 production projects delivered using Next.js, React, Node.js, NestJS, and cloud infrastructure.";
+
+const themeScript =
+  "try{var d=document.documentElement;if(localStorage.getItem('theme')==='light')d.classList.remove('dark');" +
+  // The entrance plays on every page load, never under reduced motion.
+  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)d.classList.add('intro')}catch(e){}";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -113,8 +119,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${plusJakartaSans.variable}`}>
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Dark is the default; a saved light choice, and the entrance, are applied before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-body antialiased">
+        <LiquidGround
+          glow
+          className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-screen w-full"
+          style={{ height: "100lvh" }}
+        />
         <Navbar />
         <main className="min-h-screen">
           {children}

@@ -12,10 +12,10 @@ import {
 
 export default function TechStack() {
   return (
-    <section className="bg-gray-900 py-[100px] px-6 relative overflow-hidden">
+    <section className="band-dark py-[100px] px-6 relative overflow-hidden">
       <div className="absolute -top-[120px] -right-[80px] w-[520px] h-[520px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(56,189,248,.10), transparent 62%)' }} />
 
-      <div className="max-w-[1080px] mx-auto relative">
+      <div className="max-w-site mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}

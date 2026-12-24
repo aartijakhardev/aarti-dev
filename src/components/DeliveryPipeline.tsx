@@ -50,8 +50,7 @@ export default function DeliveryPipeline() {
 
   return (
     <div
-      className="overflow-hidden rounded-4xl border border-hairline bg-white"
-      style={{ boxShadow: 'var(--shadow-xl)' }}
+      className="card-clear overflow-hidden rounded-4xl"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -93,7 +92,7 @@ export default function DeliveryPipeline() {
         {/* Vertical stepper with a filling spine */}
         <ol
           className="relative flex overflow-x-auto border-b border-hairline sm:block sm:overflow-visible sm:border-b-0 sm:border-r"
-          style={{ background: 'linear-gradient(180deg, #fbfdff, #f5fafd)' }}
+          style={{ background: 'transparent' }}
         >
           {/* Spine track (desktop only) */}
           <span
@@ -142,8 +141,8 @@ export default function DeliveryPipeline() {
                         background: done
                           ? 'var(--brand-deep)'
                           : on
-                            ? '#fff'
-                            : '#fff',
+                            ? 'var(--bg-solid)'
+                            : 'var(--bg-solid)',
                       }}
                     >
                       {done ? (
@@ -192,10 +191,36 @@ export default function DeliveryPipeline() {
         </ol>
 
         {/* Detail */}
-        <div className="relative min-h-[286px] p-6 sm:p-7">
+        {/* Every stage is laid out in the same grid cell. The hidden copies
+            only take up room, so the card is always as tall as its longest
+            stage and never changes height as the stages play. */}
+        <div className="relative grid min-h-[286px] p-6 sm:p-7">
+          {STAGES.map((stage) => (
+            <div key={stage.n} aria-hidden className="invisible col-start-1 row-start-1">
+              <h3 className="display text-[clamp(18px,2.1vw,23px)]">{stage.headline}</h3>
+              <p className="mt-3.5 text-[14.5px] leading-[1.7]">{stage.description}</p>
+              <p className="mt-6 text-[10.5px] font-bold uppercase tracking-[0.12em]">What you get</p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {stage.gets.map((d) => (
+                  <span
+                    key={d}
+                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium"
+                  >
+                    <span className="h-[11px] w-[11px]" />
+                    {d}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 flex items-start gap-2.5 rounded-xl border px-3.5 py-3">
+                <span className="h-[14px] w-[14px] flex-none" />
+                <span className="text-[12.5px] font-medium leading-snug">{stage.gate}</span>
+              </div>
+            </div>
+          ))}
           <AnimatePresence mode="wait">
             <motion.div
               key={current.n}
+              className="col-start-1 row-start-1"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -271,7 +296,7 @@ export default function DeliveryPipeline() {
 
         <button
           onClick={() => select(0)}
-          className="flex flex-none items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5 text-[11px] font-semibold text-ink-3 transition-colors duration-300 hover:border-[var(--line-brand)] hover:text-[var(--brand-deeper)]"
+          className="flex flex-none items-center gap-1.5 rounded-full border border-hairline bg-transparent px-3 py-1.5 text-[11px] font-semibold text-ink-3 transition-colors duration-300 hover:border-[var(--line-brand)] hover:text-[var(--brand-deeper)]"
         >
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />

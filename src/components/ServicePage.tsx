@@ -25,7 +25,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
         className="px-6 pb-16 pt-32"
         style={{
           background:
-            'radial-gradient(900px 500px at 20% -10%, rgba(2,132,199,.10), transparent 60%), linear-gradient(180deg, #ffffff 0%, #f7fafc 100%)',
+            'radial-gradient(900px 500px at 20% -10%, rgba(2,132,199,.10), transparent 60%)',
         }}
       >
         <div className="mx-auto max-w-site">
@@ -61,7 +61,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Capabilities */}
-      <section className="section-y bg-white px-6">
+      <section className="section-y px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -94,7 +94,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Positioning */}
-      <section className="section-y px-6" style={{ background: 'var(--bg-subtle)' }}>
+      <section className="section-y px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -122,7 +122,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Audience */}
-      <section className="section-y bg-white px-6">
+      <section className="section-y px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -156,7 +156,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
 
       {/* Related work — internal links into the cluster */}
       {projects.length > 0 && (
-        <section className="section-y px-6" style={{ background: 'var(--bg-subtle)' }}>
+        <section className="section-y px-6">
           <div className="mx-auto max-w-site">
             <h2
               className="display text-ink"
@@ -191,7 +191,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       )}
 
       {/* Process */}
-      <section className="section-y bg-white px-6">
+      <section className="section-y px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -221,7 +221,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Stack */}
-      <section className="section-y px-6" style={{ background: 'var(--bg-subtle)' }}>
+      <section className="section-y px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display text-ink"
@@ -233,7 +233,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
             {techs.map((t) => (
               <li
                 key={t.name}
-                className="rounded-full border border-hairline bg-white px-4 py-2 text-[14px] font-medium text-ink-2"
+                className="rounded-full border border-hairline bg-transparent px-4 py-2 text-[14px] font-medium text-ink-2"
               >
                 {t.name}
               </li>
@@ -243,7 +243,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
       </section>
 
       {/* Close */}
-      <section className="section-y bg-white px-6">
+      <section className="section-y px-6">
         <div className="mx-auto max-w-site">
           <h2
             className="display max-w-[18ch] text-ink"

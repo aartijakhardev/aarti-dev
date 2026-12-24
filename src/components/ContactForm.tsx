@@ -75,7 +75,7 @@ function ContactFormInner() {
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-site mx-auto">
         <div className="flex flex-col-reverse md:grid md:grid-cols-2 gap-12 items-start">
           {/* Left side - Text content (shown second on mobile) */}
           <motion.div
@@ -110,7 +110,7 @@ function ContactFormInner() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-white rounded-2xl shadow-lg p-8 space-y-6"
+              className="card-clear rounded-2xl shadow-lg p-8 space-y-6"
             >
               <h3 className="text-2xl font-bold text-gray-900">Why Choose Us?</h3>
               <ul className="space-y-4">
@@ -150,7 +150,7 @@ function ContactFormInner() {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-3xl shadow-2xl p-6 md:p-10 w-full"
+            className="card-clear rounded-3xl shadow-2xl p-6 md:p-10 w-full"
           >
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Request a Consultation</h2>
             
@@ -230,7 +230,7 @@ function ContactFormInner() {
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full bg-primary-400 hover:bg-primary-500 text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl uppercase tracking-wide text-sm md:text-base ${
+                className={`btn-clear w-full bg-primary-400 hover:bg-primary-500 text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl uppercase tracking-wide text-sm md:text-base ${
                   isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
                 }`}
               >
