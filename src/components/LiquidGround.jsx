@@ -12,6 +12,11 @@ import { useEffect, useRef, useState } from "react";
 const SIM_HEIGHT = 256;
 const PRESSURE_STEPS = 14;
 
+// The wordmark the entrance raises out of the surface: a PNG with a transparent
+// background (only its alpha is used), and its width divided by its height.
+const LOGO_SRC = "/serviwo-logo.png";
+const LOGO_ASPECT = 4;
+
 const VERT = `#version 300 es
 in vec2 aPos;
 out vec2 vUv;
@@ -109,9 +114,31 @@ uniform vec2 uTexel;
 uniform float uAspect;
 uniform float uGlow;
 uniform float uDark;
+// The entrance: the wordmark, raised out of the surface.
+uniform sampler2D uLogo;
+uniform float uLogoAmt;
+uniform float uReveal;
+uniform float uWaveX;
+uniform vec2 uLogoBox;
+
+// How much of the wordmark stands at this point. It is read through the drag
+// field, so the liquid carries and tears it; a ring opens it from the centre
+// and the wave closes it from the left.
+float logoAt(vec2 uv) {
+  if (uLogoAmt <= 0.0) return 0.0;
+  vec2 d = texture(uDrag, uv).xy;
+  vec2 p = vec2(uv.x * uAspect, uv.y) - d * 1.6;
+  vec2 c = vec2(0.5 * uAspect, uLogoBox.y);
+  vec2 lp = (p - c) / vec2(uLogoBox.x, uLogoBox.x / ${LOGO_ASPECT.toFixed(4)}) + 0.5;
+  if (lp.x < 0.0 || lp.x > 1.0 || lp.y < 0.0 || lp.y > 1.0) return 0.0;
+  float m = texture(uLogo, lp).a;
+  m *= 1.0 - smoothstep(uReveal - 0.18, uReveal, distance(p, c));
+  m *= smoothstep(uWaveX - 0.02, uWaveX + 0.22, uv.x * uAspect);
+  return m * uLogoAmt;
+}
 
 float lift(vec2 uv) {
-  return length(texture(uDrag, uv).xy);
+  return length(texture(uDrag, uv).xy) + logoAt(uv) * 0.004;
 }
 
 // The site's brand ramp: #0369a1, #0284c7, #0ea5e9, #38bdf8.
@@ -181,6 +208,12 @@ void main() {
   col = mix(col, brand(hue), pressed * 0.05);
   col = mix(col, tint, gloss * fold * 0.5);
   col = mix(col, vec3(1.0), gloss2 * fold * 0.85);
+
+  // The wordmark itself: a soft fill inside the raised letters.
+  float mark = logoAt(vUv);
+  col = mix(col, brand(0.25 + 0.5 * vUv.x), mark * 0.8);
+  dark += mix(brand(0.4 + 0.6 * vUv.x), moon, 0.3) * mark * 0.62;
+
   col = mix(col, dark, uDark);
 
   // Fine grain, so the soft ground does not band.
@@ -220,11 +253,19 @@ export default function LiquidGround({ className = "", style, glow = false, swee
 
   useEffect(() => {
     const canvas = ref.current;
+    const root = document.documentElement;
+    // The entrance is armed by a class the layout's head script sets on
+    // every page load. If the ground cannot run, drop it.
+    const dropIntro = () => {
+      root.classList.remove("intro", "intro-nav");
+      root.style.removeProperty("--intro-x");
+    };
     const gl = canvas?.getContext("webgl2", { antialias: false, alpha: false });
     if (
       !gl ||
       !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))
     ) {
+      dropIntro();
       setPlain(true);
       return undefined;
     }
@@ -241,6 +282,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       render: buildProgram(gl, vertex, RENDER),
     };
     if (Object.values(programs).some((p) => !p)) {
+      dropIntro();
       setPlain(true);
       return undefined;
     }
@@ -324,12 +366,115 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     const isDark = () => document.documentElement.classList.contains("dark");
     let darkNow = isDark() ? 1 : 0;
 
+    // ---- The entrance -------------------------------------------------------
+    // Still water, one drop, the wordmark rises out of the surface, then a wave
+    // crosses the screen, carries the wordmark away and uncovers the page
+    // behind it. About 2.7s, on every page load, ended by any input.
+    const LOGO_Y = 0.53;
+    const logoWidth = () => Math.min(aspect * 0.8, 0.95);
+    let logoAmt = 0;
+    let reveal = 0;
+    let waveX = -10;
+    let dead = false;
+    const logoTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, logoTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    let intro = null;
+    if (root.classList.contains("intro")) {
+      if (reduced || document.hidden) dropIntro();
+      else intro = { ready: false, began: performance.now() / 1000, t0: null, dropped: false, last: [null, null, null] };
+    }
+    const skipEvents = ["pointerdown", "keydown", "wheel", "touchstart"];
+    function endIntro(skipped) {
+      if (!intro) return;
+      intro = null;
+      for (const name of skipEvents) window.removeEventListener(name, onSkip);
+      if (!skipped) logoAmt = 0;
+      nextIdle = performance.now() / 1000 + 5;
+      root.style.setProperty("--intro-x", "100%");
+      root.classList.add("intro-nav");
+      // Leave the classes on until the navbar has finished arriving.
+      setTimeout(dropIntro, 750);
+    }
+    function onSkip() {
+      endIntro(true);
+    }
+    if (intro) {
+      for (const name of skipEvents) window.addEventListener(name, onSkip, { passive: true });
+      const img = new Image();
+      img.onload = () => {
+        if (dead || !intro) return;
+        gl.bindTexture(gl.TEXTURE_2D, logoTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        intro.ready = true;
+      };
+      img.onerror = () => endIntro(true);
+      img.src = LOGO_SRC;
+    }
+
+    function runIntro(t, dt) {
+      if (!intro.ready) {
+        // The wordmark did not arrive in time: do not keep the visitor waiting.
+        if (t - intro.began > 1.6) endIntro(true);
+        return;
+      }
+      if (intro.t0 == null) intro.t0 = t;
+      const e = t - intro.t0;
+      const centre = [aspect / 2, LOGO_Y];
+      if (e > 0.4 && !intro.dropped) {
+        intro.dropped = true;
+        splat(centre, centre, [1.5, 0], 0.09, 1);
+      }
+      // The ring from the drop opens the wordmark from the centre outward.
+      const k = Math.min(1, Math.max(0, (e - 0.4) / 0.9));
+      logoAmt = k * k * (3 - 2 * k);
+      reveal = k * (logoWidth() / 2 + 0.3);
+      if (e > 1.9) {
+        // The wave: three strokes abreast, so it is a wall the height of the
+        // screen. The page is uncovered just behind its front.
+        const w = Math.min(1, (e - 1.9) / 0.8);
+        const x = -0.25 + w * (aspect + 0.5);
+        [0.2, LOGO_Y, 0.85].forEach((y, i) => {
+          const at = [x - (i === 1 ? 0 : 0.06), y + 0.05 * Math.sin(w * 5 + i * 2)];
+          const last = intro.last[i];
+          if (last) {
+            // The push is the wave's own speed, not distance over frame time: on
+            // a slow device a long frame would otherwise turn into a violent shove.
+            const push = ((aspect + 0.5) / 0.8) * 0.13;
+            splat(last, at, [push, push * 0.12 * Math.cos(w * 5 + i * 2)], 0.15, 0);
+          }
+          intro.last[i] = at;
+        });
+        waveX = x;
+        const shown = Math.min(100, Math.max(0, (x / aspect) * 100 - 5));
+        root.style.setProperty("--intro-x", shown.toFixed(2) + "%");
+        if (w > 0.4) root.classList.add("intro-nav");
+        if (w >= 1) endIntro(false);
+      }
+    }
+
     function show() {
       pass(
         programs.render,
         null,
-        { uDrag: drag.read.tex },
-        { uTexel: [1 / simW, 1 / simH], uAspect: aspect, uGlow: glow ? 1 : 0, uDark: darkNow }
+        { uDrag: drag.read.tex, uLogo: logoTex },
+        {
+          uTexel: [1 / simW, 1 / simH],
+          uAspect: aspect,
+          uGlow: glow ? 1 : 0,
+          uDark: darkNow,
+          uLogoAmt: logoAmt,
+          uReveal: reveal,
+          uWaveX: waveX,
+          uLogoBox: [logoWidth(), LOGO_Y],
+        }
       );
     }
 
@@ -355,6 +500,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       pressure = makePair();
       div = makeTarget();
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        dropIntro();
         setPlain(true);
         return;
       }
@@ -395,7 +541,15 @@ export default function LiquidGround({ className = "", style, glow = false, swee
         pointer.py = pointer.y;
         pointer.moved = false;
       }
-      if (signal.current !== seenSignal) {
+      if (intro) {
+        runIntro(t, dt);
+      } else if (logoAmt > 0) {
+        // Skipped part-way: let the wordmark sink back quickly.
+        logoAmt = Math.max(0, logoAmt - dt * 3.5);
+      }
+      if (intro) {
+        // Nothing else disturbs the surface while the entrance plays.
+      } else if (signal.current !== seenSignal) {
         seenSignal = signal.current;
         sweep = { k: 0, phase: Math.random() * 6.28, back: Math.random() < 0.5, last: null };
         nextIdle = t + 8 + Math.random() * 5;
@@ -420,7 +574,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
         if (sweep.k >= 1) sweep = null;
       }
       // A small ring now and then, like a drop landing, so it is never fully still.
-      if (t > nextDrop) {
+      if (!intro && t > nextDrop) {
         nextDrop = t + 1.3 + Math.random() * 1.8;
         const at = [Math.random() * aspect, 0.1 + Math.random() * 0.8];
         splat(at, at, [0.5, 0], 0.03 + Math.random() * 0.02, 1);
@@ -465,6 +619,8 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     }
     function play() {
       cancelAnimationFrame(raf);
+      // A tab put in the background mid-entrance comes back to the page itself.
+      if (intro && document.hidden) endIntro(true);
       if (reduced || !visible || document.hidden || !vel) return;
       lastTime = performance.now() / 1000;
       nextDrop = lastTime + 1.2;
@@ -507,6 +663,9 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     play();
 
     return () => {
+      dead = true;
+      for (const name of skipEvents) window.removeEventListener(name, onSkip);
+      gl.deleteTexture(logoTex);
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

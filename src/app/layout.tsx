@@ -22,7 +22,9 @@ const siteName = "Serviwo - AI & Full Stack Development Agency";
 const siteDescription = "Software development agency specializing in AI document processing pipelines, LLM integrations (Claude API, OpenAI), enterprise CRM, healthcare SaaS, and full stack web platforms. 17 production projects delivered using Next.js, React, Node.js, NestJS, and cloud infrastructure.";
 
 const themeScript =
-  "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}";
+  "try{var d=document.documentElement;if(localStorage.getItem('theme')==='light')d.classList.remove('dark');" +
+  // The entrance plays on every page load, never under reduced motion.
+  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)d.classList.add('intro')}catch(e){}";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -123,7 +125,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Dark is the default; a saved light choice is applied before first paint */}
+        {/* Dark is the default; a saved light choice, and the entrance, are applied before first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-body antialiased">
