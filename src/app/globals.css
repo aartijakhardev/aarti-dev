@@ -17,10 +17,32 @@
   --background: #ffffff;
   --foreground: #0b1727;
 
+  /* How wide the content runs before side margins appear. Was 1180px. */
+  --site-width: 1760px;
+
   --bg: #ffffff;
-  --bg-subtle: #f7fafc;
-  --bg-muted: #eef4f9;
+  --bg-solid: #ffffff;
+  /* Panels are see-through: these are faint veils over the liquid ground,
+     not fills. */
+  --bg-subtle: rgba(11, 23, 39, 0.025);
+  --bg-muted: rgba(11, 23, 39, 0.05);
   --bg-inverse: #0a1524;
+
+  /* Cards carry no fill at all, only an outline */
+  --card-line: rgba(11, 23, 39, 0.11);
+  --chip: rgba(11, 23, 39, 0.05);
+
+  /* Navbar, mobile sheet, and the dark bands (Process, Tech, Footer) */
+  --nav-bg: rgba(255, 255, 255, 0.32);
+  --nav-bg-lifted: rgba(255, 255, 255, 0.66);
+  --nav-sheen: rgba(255, 255, 255, 0.8);
+  --nav-shadow: 0 18px 44px -26px rgba(11, 23, 39, 0.38);
+  --sheet: rgba(255, 255, 255, 0.97);
+  --band: rgba(11, 22, 38, 0.9);
+  --band-2: rgba(7, 15, 28, 0.93);
+  --scroll-track: #f7fafc;
+  --scroll-thumb: #c6d5e2;
+  --scroll-thumb-hover: #a9bccd;
 
   /* Ink — cool-cast neutrals that harmonise with the sky primary */
   --ink: #0b1727;
@@ -33,7 +55,7 @@
   --brand-deep: #0284c7;
   --brand-deeper: #0369a1;
   --brand-ink: #0c4a6e;
-  --brand-tint: #e8f4fd;
+  --brand-tint: rgba(14, 165, 233, 0.1);
 
   /* Hairlines */
   --line: #e4ecf3;
@@ -58,13 +80,57 @@
   --shadow-brand-lg: 0 24px 56px -16px rgba(2, 132, 199, 0.6);
 }
 
+/* Dark mode — switched from the navbar, stored in localStorage, applied as a
+   class on <html>. Same brand, same layout: the ground goes to deep navy and
+   the ink, hairlines and brand ramp are re-pitched to read on it. */
+html.dark {
+  color-scheme: dark;
+
+  --background: #070f1c;
+  --foreground: #e9f5fc;
+
+  --bg: #0b1626;
+  --bg-solid: #0b1626;
+  --bg-subtle: rgba(255, 255, 255, 0.035);
+  --bg-muted: rgba(255, 255, 255, 0.07);
+
+  --ink: #eaf5fc;
+  --ink-2: #bcd6ea;
+  --ink-3: #93b4ce;
+  --ink-4: #6f93ad;
+
+  --brand: #38bdf8;
+  --brand-deep: #0ea5e9;
+  --brand-deeper: #7dd3fc;
+  --brand-ink: #e0f2fe;
+  --brand-tint: rgba(56, 189, 248, 0.14);
+
+  --line: rgba(148, 197, 233, 0.15);
+  --line-strong: rgba(148, 197, 233, 0.28);
+  --line-brand: rgba(56, 189, 248, 0.4);
+
+  --card-line: rgba(148, 197, 233, 0.2);
+  --chip: rgba(255, 255, 255, 0.07);
+
+  --nav-bg: rgba(13, 26, 46, 0.3);
+  --nav-bg-lifted: rgba(10, 21, 38, 0.62);
+  --nav-sheen: rgba(255, 255, 255, 0.07);
+  --nav-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.75);
+  --sheet: rgba(9, 18, 32, 0.97);
+  --band: rgba(11, 22, 38, 0.3);
+  --band-2: rgba(7, 15, 28, 0.36);
+  --scroll-track: #0b1626;
+  --scroll-thumb: #27405c;
+  --scroll-thumb-hover: #35557a;
+}
+
 * {
   border-color: var(--line);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -87,17 +153,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-subtle);
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6d5e2;
+  background: var(--scroll-thumb);
   border-radius: 99px;
-  border: 2px solid var(--bg-subtle);
+  border: 2px solid var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a9bccd;
+  background: var(--scroll-thumb-hover);
 }
 
 :focus-visible {
@@ -151,10 +217,11 @@ body {
 
   /* Card surface — single source of truth for every panel on the site */
   .surface {
-    background: #ffffff;
-    border: 1px solid var(--line);
+    /* No fill: the liquid ground is the card's background. Only an outline. */
+    background: transparent;
+    border: 1px solid var(--card-line);
     border-radius: 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
     transition:
       transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -163,8 +230,7 @@ body {
 
   .surface-hover:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--line-strong);
+    border-color: var(--line-brand);
   }
 
   /* Gradient text in the brand ramp */
@@ -180,6 +246,14 @@ body {
     -webkit-text-fill-color: transparent;
   }
 
+  /* The headline words animate in with a blur that settles at blur(0px). A
+     filter of any size keeps each word on its own layer, and with the live
+     ground behind the page that stops the gradient clip reaching the last
+     line. Words inside gradient text slide and fade in, without the blur. */
+  .brand-gradient span {
+    filter: none !important;
+  }
+
   /* Primary action */
   .btn-primary {
     display: inline-flex;
@@ -190,9 +264,10 @@ body {
     border-radius: 999px;
     font-weight: 700;
     font-size: 0.9375rem;
-    color: #fff;
-    background: linear-gradient(180deg, var(--brand) 0%, var(--brand-deep) 100%);
-    box-shadow: var(--shadow-brand);
+    /* No fill: a brand outline and brand text on the liquid ground */
+    color: var(--brand-deeper);
+    background: transparent;
+    border: 1.5px solid var(--brand-deep);
     transition:
       transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.3s ease;
@@ -200,7 +275,7 @@ body {
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-brand-lg);
+    background: var(--brand-tint);
   }
 
   /* Secondary action */
@@ -214,9 +289,8 @@ body {
     font-weight: 600;
     font-size: 0.9375rem;
     color: var(--brand-deeper);
-    background: #fff;
+    background: transparent;
     border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-xs);
     transition:
       transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.3s ease,
@@ -226,7 +300,6 @@ body {
   .btn-ghost:hover {
     transform: translateY(-2px);
     border-color: var(--line-brand);
-    box-shadow: var(--shadow-md);
   }
 }
 
@@ -404,4 +477,155 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ==========================================================================
+   See-through panels
+
+   Every card on the site sits straight on the liquid ground. These rules are
+   unlayered on purpose, so they win over the utility classes on the element.
+   ========================================================================== */
+
+/* A card: no fill, no drop shadow (a shadow around nothing reads as a smudge),
+   just an outline. */
+.card-clear {
+  background-color: transparent;
+  border: 1px solid var(--card-line);
+  box-shadow: none !important;
+}
+
+/* Small grey chips, stat tiles and form fields: a faint veil, either theme */
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200,
+.bg-slate-50,
+.bg-slate-100,
+.hover\:bg-gray-100:hover,
+.hover\:bg-gray-300:hover {
+  background-color: var(--chip) !important;
+}
+
+.border-\[\#e9eef4\],
+.border-gray-200,
+.border-gray-300 {
+  border-color: var(--card-line) !important;
+}
+
+/* The dark bands */
+.band-dark {
+  background: linear-gradient(180deg, var(--band), var(--band-2));
+}
+
+/* Fixed greys used for body copy follow the ink ramp in dark mode */
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: var(--ink) !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: var(--ink-2) !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-slate-500 {
+  color: var(--ink-3) !important;
+}
+
+/* Pale tag and badge fills become tints of their own colour, so they stay
+   see-through in both themes; their text lifts a step in dark mode. */
+.bg-primary-50,
+.bg-primary-100,
+.bg-blue-100 {
+  background-color: rgba(14, 165, 233, 0.12) !important;
+}
+
+.bg-purple-100 {
+  background-color: rgba(147, 51, 234, 0.12) !important;
+}
+
+.bg-green-100,
+.bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.13) !important;
+}
+
+.bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+}
+
+html.dark .text-primary-700,
+html.dark .text-primary-800,
+html.dark .text-blue-700 {
+  color: #7dd3fc !important;
+}
+
+html.dark .text-purple-700 {
+  color: #c4b5fd !important;
+}
+
+html.dark .text-green-700,
+html.dark .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+/* See-through buttons. Every filled button on the site becomes an outline:
+   brand-coloured on the open ground, white on the dark bands and blue cards.
+   Hover adds only a faint tint. */
+.btn-clear {
+  background: transparent !important;
+  color: var(--brand-deeper) !important;
+  border: 1.5px solid var(--brand-deep);
+  box-shadow: none !important;
+}
+
+.btn-clear:hover,
+.btn-clear.btn-on {
+  background: var(--brand-tint) !important;
+}
+
+.btn-clear-light {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: none !important;
+}
+
+.btn-clear-light:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Closing CTA card: frosted glass, so the page background shows through.
+   White text sits on it in both themes, so the light theme keeps a heavier
+   blue tint for contrast; the dark theme can afford to be far more open. */
+.cta-glass {
+  background:
+    radial-gradient(900px 520px at 22% -10%, rgba(56, 189, 248, 0.26), transparent 58%),
+    radial-gradient(700px 420px at 92% 108%, rgba(124, 58, 237, 0.2), transparent 56%),
+    linear-gradient(135deg, rgba(12, 74, 110, 0.93), rgba(7, 89, 133, 0.9) 55%, rgba(3, 105, 161, 0.86));
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 30px 80px -40px rgba(2, 32, 58, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+html.dark .cta-glass {
+  background:
+    radial-gradient(900px 520px at 22% -10%, rgba(56, 189, 248, 0.16), transparent 58%),
+    radial-gradient(700px 420px at 92% 108%, rgba(124, 58, 237, 0.14), transparent 56%),
+    linear-gradient(135deg, rgba(12, 74, 110, 0.3), rgba(7, 89, 133, 0.22) 55%, rgba(3, 105, 161, 0.18));
+  border-color: rgba(125, 211, 252, 0.2);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Content width. Stated here as well as in tailwind.config.ts so the value
+   has one source (--site-width) and applies without a dev-server restart. */
+.max-w-site {
+  max-width: var(--site-width);
 }

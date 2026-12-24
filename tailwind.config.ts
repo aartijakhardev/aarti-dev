@@ -59,7 +59,7 @@ const config: Config = {
         "5xl": "36px",
       },
       maxWidth: {
-        site: "1180px",
+        site: "var(--site-width)",
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

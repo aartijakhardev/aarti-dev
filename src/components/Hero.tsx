@@ -12,14 +12,14 @@ export default function Hero() {
       style={{
         padding: '132px 24px 84px',
         background:
-          'radial-gradient(1000px 620px at 18% -8%, rgba(2,132,199,.12), transparent 60%), radial-gradient(880px 540px at 88% 6%, rgba(56,189,248,.15), transparent 58%), linear-gradient(180deg, #ffffff 0%, #eef5fb 100%)',
+          'radial-gradient(1000px 620px at 18% -8%, rgba(2,132,199,.05), transparent 60%), radial-gradient(880px 540px at 88% 6%, rgba(56,189,248,.06), transparent 58%)',
       }}
     >
       <div className="grid-lines mask-radial-top absolute inset-0" />
       <div
         className="pointer-events-none absolute left-1/2 top-[-180px] h-[900px] w-[900px] -translate-x-1/2 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(56,189,248,.13), transparent 60%)',
+          background: 'radial-gradient(circle, rgba(56,189,248,.06), transparent 60%)',
           animation: 'breathe 14s ease-in-out infinite',
         }}
       />

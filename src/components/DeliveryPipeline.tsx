@@ -50,8 +50,7 @@ export default function DeliveryPipeline() {
 
   return (
     <div
-      className="overflow-hidden rounded-4xl border border-hairline bg-white"
-      style={{ boxShadow: 'var(--shadow-xl)' }}
+      className="card-clear overflow-hidden rounded-4xl"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -93,7 +92,7 @@ export default function DeliveryPipeline() {
         {/* Vertical stepper with a filling spine */}
         <ol
           className="relative flex overflow-x-auto border-b border-hairline sm:block sm:overflow-visible sm:border-b-0 sm:border-r"
-          style={{ background: 'linear-gradient(180deg, #fbfdff, #f5fafd)' }}
+          style={{ background: 'transparent' }}
         >
           {/* Spine track (desktop only) */}
           <span
@@ -142,8 +141,8 @@ export default function DeliveryPipeline() {
                         background: done
                           ? 'var(--brand-deep)'
                           : on
-                            ? '#fff'
-                            : '#fff',
+                            ? 'var(--bg-solid)'
+                            : 'var(--bg-solid)',
                       }}
                     >
                       {done ? (
@@ -271,7 +270,7 @@ export default function DeliveryPipeline() {
 
         <button
           onClick={() => select(0)}
-          className="flex flex-none items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5 text-[11px] font-semibold text-ink-3 transition-colors duration-300 hover:border-[var(--line-brand)] hover:text-[var(--brand-deeper)]"
+          className="flex flex-none items-center gap-1.5 rounded-full border border-hairline bg-transparent px-3 py-1.5 text-[11px] font-semibold text-ink-3 transition-colors duration-300 hover:border-[var(--line-brand)] hover:text-[var(--brand-deeper)]"
         >
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />

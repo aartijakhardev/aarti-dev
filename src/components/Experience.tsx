@@ -138,11 +138,11 @@ export default function Experience() {
     <section
       id="experience"
       className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #ffffff, #f6f9fc)', padding: '70px 24px 110px' }}
+      style={{ background: 'transparent', padding: '70px 24px 110px' }}
     >
       <div className="absolute top-[6%] -left-[6%] w-[420px] h-[420px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(56,189,248,.10), transparent 62%)' }} />
 
-      <div className="max-w-[1180px] mx-auto relative">
+      <div className="max-w-site mx-auto relative">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -173,7 +173,7 @@ export default function Experience() {
               transition={{ duration: 0.7, delay: i * 0.1 }}
               onMouseEnter={() => setHovered(row.title)}
               onMouseLeave={() => setHovered(null)}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white border border-[#e9eef4] rounded-3xl shadow-[0_24px_50px_-34px_rgba(15,23,42,0.28)] transition-shadow duration-500 hover:shadow-[0_34px_64px_-30px_rgba(15,23,42,0.36)]"
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center card-clear rounded-3xl shadow-[0_24px_50px_-34px_rgba(15,23,42,0.28)] transition-shadow duration-500 hover:shadow-[0_34px_64px_-30px_rgba(15,23,42,0.36)]"
               style={{ padding: 'clamp(24px, 3vw, 40px)' }}
             >
               {/* Live vignette of the system itself */}
@@ -181,7 +181,7 @@ export default function Experience() {
                 <div className="relative h-[196px]">
                   <ProjectVisual kind={row.visual} active={hovered === row.title} />
                 </div>
-                <div className="flex items-baseline justify-between gap-4 bg-white px-5 py-4">
+                <div className="flex items-baseline justify-between gap-4 bg-transparent px-5 py-4">
                   <span className="font-heading text-[22px] font-bold tracking-[-0.02em] text-ink">
                     {row.statMain}
                   </span>
@@ -281,7 +281,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="bg-white border border-[#e9eef4] rounded-[20px] p-8 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-28px_rgba(15,23,42,0.4)] transition-all duration-200"
+              className="card-clear rounded-[20px] p-8 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-28px_rgba(15,23,42,0.4)] transition-all duration-200"
             >
               <div className={`w-[52px] h-[52px] rounded-[14px] bg-gradient-to-br ${item.gradient} flex items-center justify-center mb-[18px]`}>
                 {item.icon}
