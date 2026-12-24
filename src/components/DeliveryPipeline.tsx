@@ -93,7 +93,7 @@ export default function DeliveryPipeline() {
         {/* Vertical stepper with a filling spine */}
         <ol
           className="relative flex overflow-x-auto border-b border-hairline sm:block sm:overflow-visible sm:border-b-0 sm:border-r"
-          style={{ background: 'linear-gradient(180deg, #fbfdff, #f5fafd)' }}
+          style={{ background: 'linear-gradient(180deg, rgba(10,24,45,0.5), rgba(8,18,36,0.6))' }}
         >
           {/* Spine track (desktop only) */}
           <span

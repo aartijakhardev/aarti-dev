@@ -39,7 +39,7 @@ const stats = [
 
 export default function TrustStats() {
   return (
-    <section className="relative bg-white px-6">
+    <section className="relative px-6">
       <motion.div
         initial={{ opacity: 0, y: 44 }}
         whileInView={{ opacity: 1, y: 0 }}

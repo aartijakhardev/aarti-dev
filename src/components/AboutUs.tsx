@@ -59,7 +59,7 @@ const avatars = visibleTeam.map((m) => ({
 
 export default function AboutUs() {
   return (
-    <section id="about" className="bg-white" style={{ padding: '100px 24px' }}>
+    <section id="about" style={{ padding: '100px 24px' }}>
       <div className="max-w-[1180px] mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left */}

@@ -70,7 +70,7 @@ export default function Process() {
       className="section-y relative overflow-hidden px-6"
       style={{
         background:
-          'radial-gradient(900px 520px at 15% 0%, #16283f 0%, transparent 55%), radial-gradient(760px 460px at 88% 12%, #1b2b46 0%, transparent 52%), linear-gradient(180deg, #0b1626 0%, #070f1c 100%)',
+          'radial-gradient(900px 520px at 15% 0%, rgba(22,40,63,0.45) 0%, transparent 55%), radial-gradient(760px 460px at 88% 12%, rgba(27,43,70,0.4) 0%, transparent 52%)',
       }}
     >
       {/* Depth layers */}
@@ -324,7 +324,7 @@ export default function Process() {
           </p>
           <Link
             href="/contact"
-            className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-[15px] font-bold text-[#0b1626] transition-transform duration-300 hover:-translate-y-0.5"
+            className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[#eaf6ff] px-8 py-4 text-[15px] font-bold text-[#0b1626] transition-transform duration-300 hover:-translate-y-0.5"
           >
             Start with a discovery call
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

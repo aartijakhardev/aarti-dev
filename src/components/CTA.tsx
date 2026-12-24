@@ -77,7 +77,7 @@ export default function CTA() {
   const href = picked ? `/contact?type=${picked}` : '/contact';
 
   return (
-    <section className="relative px-6 pb-[clamp(72px,9vw,118px)]" style={{ background: 'var(--bg-subtle)' }}>
+    <section className="relative px-6 pb-[clamp(72px,9vw,118px)]" style={{ background: 'transparent' }}>
       <div
         className="relative mx-auto max-w-site overflow-hidden rounded-[32px]"
         style={{
@@ -239,7 +239,7 @@ export default function CTA() {
                 <Magnetic>
                   <Link
                     href={href}
-                    className="shine inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-[15px] font-bold text-[#0c4a6e] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-0.5"
+                    className="shine inline-flex items-center gap-2.5 rounded-full bg-[#eaf6ff] px-8 py-4 text-[15px] font-bold text-[#0c4a6e] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-0.5"
                   >
                     {picked ? 'Continue' : 'Request a consultation'}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">

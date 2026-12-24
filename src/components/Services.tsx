@@ -17,7 +17,7 @@ export default function Services() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [hoveredService, setHoveredService] = useState<string | null>(null);
   return (
-    <section id="services" className="relative overflow-hidden" style={{ background: '#f6f9fc', padding: '100px 24px 110px' }}>
+    <section id="services" className="relative overflow-hidden" style={{ background: 'transparent', padding: '100px 24px 110px' }}>
       <div className="max-w-[1180px] mx-auto relative">
         {/* Header */}
         <motion.div

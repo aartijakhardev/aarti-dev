@@ -13,32 +13,32 @@
    ========================================================================== */
 
 :root {
-  /* Ground — very slightly cool, never pure #fff on #fff */
-  --background: #ffffff;
-  --foreground: #0b1727;
+  /* Ground — underwater: transparent so the 3D water shows through */
+  --background: transparent;
+  --foreground: #e9f5fc;
 
-  --bg: #ffffff;
-  --bg-subtle: #f7fafc;
-  --bg-muted: #eef4f9;
+  --bg: rgba(12, 28, 51, 0.52);
+  --bg-subtle: rgba(10, 24, 45, 0.42);
+  --bg-muted: rgba(10, 24, 45, 0.3);
   --bg-inverse: #0a1524;
 
-  /* Ink — cool-cast neutrals that harmonise with the sky primary */
-  --ink: #0b1727;
-  --ink-2: #33465e;
-  --ink-3: #64798f;
-  --ink-4: #93a5b8;
+  /* Ink — light, legible on deep water */
+  --ink: #eaf5fc;
+  --ink-2: #bcd6ea;
+  --ink-3: #93b4ce;
+  --ink-4: #6f93ad;
 
-  /* Brand */
-  --brand: #0ea5e9;
-  --brand-deep: #0284c7;
-  --brand-deeper: #0369a1;
-  --brand-ink: #0c4a6e;
-  --brand-tint: #e8f4fd;
+  /* Brand — brightened a step so it reads on dark water */
+  --brand: #38bdf8;
+  --brand-deep: #0ea5e9;
+  --brand-deeper: #7dd3fc;
+  --brand-ink: #e0f2fe;
+  --brand-tint: rgba(56, 189, 248, 0.14);
 
-  /* Hairlines */
-  --line: #e4ecf3;
-  --line-strong: #cfdde9;
-  --line-brand: rgba(14, 165, 233, 0.28);
+  /* Hairlines — faint light lines instead of dark */
+  --line: rgba(125, 211, 252, 0.16);
+  --line-strong: rgba(125, 211, 252, 0.28);
+  --line-brand: rgba(56, 189, 248, 0.4);
 
   /* Layered shadows — soft, wide, low-opacity. Never a single hard drop. */
   --shadow-xs: 0 1px 2px rgba(11, 23, 39, 0.04);
@@ -66,6 +66,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
+  /* Deep-water fallback behind the 3D canvas (prevents any white flash) */
+  background: #04101e;
 }
 
 body {
@@ -149,12 +151,15 @@ body {
     max-width: 46ch;
   }
 
-  /* Card surface — single source of truth for every panel on the site */
+  /* Card surface — single source of truth for every panel on the site.
+     Underwater: deep translucent glass so the water shimmers behind it. */
   .surface {
-    background: #ffffff;
+    background: rgba(12, 28, 51, 0.5);
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     transition:
       transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -213,10 +218,12 @@ body {
     border-radius: 999px;
     font-weight: 600;
     font-size: 0.9375rem;
-    color: var(--brand-deeper);
-    background: #fff;
+    color: var(--brand-ink);
+    background: rgba(255, 255, 255, 0.07);
     border: 1px solid var(--line-strong);
     box-shadow: var(--shadow-xs);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition:
       transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.3s ease,
@@ -246,8 +253,8 @@ body {
   /* Blueprint grid — used behind hero and dark sections */
   .grid-lines {
     background-image:
-      linear-gradient(rgba(2, 132, 199, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(2, 132, 199, 0.055) 1px, transparent 1px);
+      linear-gradient(rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
@@ -404,4 +411,47 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ==========================================================================
+   Underwater theme overrides
+   Convert the remaining solid-white panels to deep glass in one place so the
+   3D water shows through, without editing every component. Translucent whites
+   (bg-white/10 etc.) already sit on dark cards and are intentionally skipped.
+   ========================================================================== */
+
+.bg-white {
+  background-color: rgba(12, 28, 51, 0.5) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Near-opaque white cards (TrustStats card, mobile nav sheet) */
+.bg-white\/95,
+.bg-white\/\[\.98\] {
+  background-color: rgba(12, 28, 51, 0.64) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Light literal borders used on a few cards */
+.border-\[\#e9eef4\] {
+  border-color: var(--line) !important;
+}
+
+/* Dark card text that now sits on glass needs to be light (footer's
+   slate-400/500 live on an already-dark surface and are left untouched) */
+.text-gray-500,
+.text-gray-600,
+.text-gray-700,
+.text-slate-600,
+.text-slate-700 {
+  color: var(--ink-2) !important;
+}
+
+.text-gray-800,
+.text-gray-900,
+.text-slate-800,
+.text-slate-900 {
+  color: var(--ink) !important;
 }

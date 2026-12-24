@@ -45,10 +45,7 @@ export default function Footer() {
   return (
     <footer
       className="relative overflow-hidden text-white"
-      style={{
-        background:
-          'radial-gradient(800px 400px at 12% 0%, #14263c 0%, transparent 58%), linear-gradient(180deg, #0b1626 0%, #070f1c 100%)',
-      }}
+      style={{ background: 'transparent' }}
     >
       {/* Hairline of brand light along the top edge */}
       <div
@@ -65,11 +62,11 @@ export default function Footer() {
           {/* Identity */}
           <div className="lg:col-span-4">
             <Image
-              src="/amazing.png"
+              src="/serviwo.png"
               alt="Serviwo"
               width={280}
               height={80}
-              className="h-[26px] w-auto"
+              className="h-[40px] w-auto"
             />
             <p className="measure mt-5 text-[15px] leading-relaxed text-slate-400">
               Software development agency building AI document processing
@@ -79,7 +76,7 @@ export default function Footer() {
 
             <Link
               href="/contact"
-              className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#0b1626] transition-transform duration-300 hover:-translate-y-0.5"
+              className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#eaf6ff] px-6 py-3 text-[14px] font-bold text-[#0b1626] transition-transform duration-300 hover:-translate-y-0.5"
             >
               Start your project
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
