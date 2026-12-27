@@ -633,13 +633,13 @@ html.dark .cta-glass {
 /* ==========================================================================
    The entrance
 
-   On every page load the layout's head script puts
+   Once per visit the layout's head script puts
    `intro` on <html>. The page is held back while the liquid ground plays the
    wordmark, then a wave uncovers it left to right (LiquidGround drives
    --intro-x) and the navbar drops in. The page stays in the DOM throughout.
 
    If the script that plays it never runs, the failsafe animations show the
-   page anyway after 7s.
+   page anyway after 4s.
    ========================================================================== */
 
 html.intro body {
@@ -649,13 +649,13 @@ html.intro body {
 html.intro body > main,
 html.intro body > footer {
   clip-path: inset(0 calc(100% - var(--intro-x, 0%)) 0 0);
-  animation: intro-failsafe 1ms linear 7s forwards;
+  animation: intro-failsafe 1ms linear 4s forwards;
 }
 
 html.intro body > nav {
   opacity: 0;
   transform: translateY(-18px);
-  animation: intro-failsafe-nav 1ms linear 7s forwards;
+  animation: intro-failsafe-nav 1ms linear 4s forwards;
 }
 
 html.intro.intro-nav body > nav {

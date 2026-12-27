@@ -6,11 +6,30 @@ import { useEffect, useRef, useState } from "react";
 // pushes a flow, the surface folds where it was dragged, the folds catch a thin
 // thread of sky-blue light, and it all settles. Nothing on top of it is touched.
 //
+// It only runs while something moves it: the entrance, or (on a computer with a
+// mouse) the pointer, scrolling and rings. Once calm it stops on a still frame.
+//
 // The palette is Serviwo's own: a near-white ground lit with the brand ramp
 // (#0369a1, #0284c7, #0ea5e9, #38bdf8), and the same on deep navy in dark mode.
 
 const SIM_HEIGHT = 256;
 const PRESSURE_STEPS = 14;
+
+// The entrance, in seconds: the drop lands, the wordmark rises, the wave crosses.
+const DROP_AT = 0.05;
+const RISE = 0.45;
+const WAVE_AT = 0.6;
+const WAVE = 0.5;
+// How long to wait for the wordmark image, and for the surface to calm after
+// the last disturbance.
+const LOGO_WAIT = 0.6;
+const SETTLE = 2.5;
+// No entrance if the page needed longer than this just to start. Keep this plus
+// the times above under the failsafe in globals.css.
+const INTRO_LATEST_MS = 2000;
+// WebGL renderers that are really the processor. The head script in
+// app/layout.tsx makes the same check before arming the entrance.
+const SOFTWARE_GL = /swiftshader|llvmpipe|software/i;
 
 // The wordmark the entrance raises out of the surface: a PNG with a transparent
 // background (only its alpha is used), and its width divided by its height.
@@ -243,12 +262,9 @@ function buildProgram(gl, vertex, fragSrc) {
 
 const FALLBACK = { background: "var(--background)" };
 
-// glow: light the ground softly. sweepSignal: when it changes, one stroke
-// crosses the surface, so a change on the page is felt in the ground.
-export default function LiquidGround({ className = "", style, glow = false, sweepSignal = 0 }) {
+// glow: light the ground softly.
+export default function LiquidGround({ className = "", style, glow = false }) {
   const ref = useRef(null);
-  const signal = useRef(sweepSignal);
-  signal.current = sweepSignal;
   const [plain, setPlain] = useState(false);
 
   useEffect(() => {
@@ -260,9 +276,29 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       root.classList.remove("intro", "intro-nav");
       root.style.removeProperty("--intro-x");
     };
-    const gl = canvas?.getContext("webgl2", { antialias: false, alpha: false });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones, tablets and modest machines get the still ground: no simulation
+    // beyond the entrance.
+    const lively =
+      !reduced &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !(navigator.deviceMemory <= 4) &&
+      !(navigator.hardwareConcurrency <= 4);
+    // Arriving late (slow network or device): show the page, not an entrance.
+    if (reduced || document.hidden || performance.now() > INTRO_LATEST_MS) dropIntro();
+    // No graphics chip (WebGL drawn by the processor, as on test servers and
+    // some virtual machines): the ground would cost seconds, so stay plain.
+    const gl = canvas?.getContext("webgl2", {
+      antialias: false,
+      alpha: false,
+      failIfMajorPerformanceCaveat: true,
+    });
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    const software =
+      info && SOFTWARE_GL.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || "");
     if (
       !gl ||
+      software ||
       !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))
     ) {
       dropIntro();
@@ -273,14 +309,15 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     const vertex = gl.createShader(gl.VERTEX_SHADER);
     gl.shaderSource(vertex, VERT);
     gl.compileShader(vertex);
-    const programs = {
-      advect: buildProgram(gl, vertex, ADVECT),
-      splat: buildProgram(gl, vertex, SPLAT),
-      divergence: buildProgram(gl, vertex, DIVERGENCE),
-      pressure: buildProgram(gl, vertex, PRESSURE),
-      project: buildProgram(gl, vertex, PROJECT),
-      render: buildProgram(gl, vertex, RENDER),
-    };
+    // The still ground needs only the last program; the rest are the simulation.
+    const programs = { render: buildProgram(gl, vertex, RENDER) };
+    if (lively || root.classList.contains("intro")) {
+      programs.advect = buildProgram(gl, vertex, ADVECT);
+      programs.splat = buildProgram(gl, vertex, SPLAT);
+      programs.divergence = buildProgram(gl, vertex, DIVERGENCE);
+      programs.pressure = buildProgram(gl, vertex, PRESSURE);
+      programs.project = buildProgram(gl, vertex, PROJECT);
+    }
     if (Object.values(programs).some((p) => !p)) {
       dropIntro();
       setPlain(true);
@@ -351,25 +388,20 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: 0, y: 0, px: 0, py: 0, seen: false, moved: false };
     let W = 0;
     let H = 0;
     let aspect = 1;
     let raf = 0;
-    let visible = true;
     let lastTime = 0;
-    let nextDrop = 0;
-    let seenSignal = signal.current;
-    let sweep = null;
-    let nextIdle = 0;
+    let stopAt = 0;
     const isDark = () => document.documentElement.classList.contains("dark");
     let darkNow = isDark() ? 1 : 0;
 
     // ---- The entrance -------------------------------------------------------
     // Still water, one drop, the wordmark rises out of the surface, then a wave
     // crosses the screen, carries the wordmark away and uncovers the page
-    // behind it. About 2.7s, on every page load, ended by any input.
+    // behind it. About 1.1s, once per visit, ended by any input.
     const LOGO_Y = 0.53;
     const logoWidth = () => Math.min(aspect * 0.8, 0.95);
     let logoAmt = 0;
@@ -381,8 +413,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     let intro = null;
     if (root.classList.contains("intro")) {
-      if (reduced || document.hidden) dropIntro();
-      else intro = { ready: false, began: performance.now() / 1000, t0: null, dropped: false, last: [null, null, null] };
+      intro = { ready: false, began: performance.now() / 1000, t0: null, dropped: false, last: [null, null, null] };
     }
     const skipEvents = ["pointerdown", "keydown", "wheel", "touchstart"];
     function endIntro(skipped) {
@@ -390,7 +421,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       intro = null;
       for (const name of skipEvents) window.removeEventListener(name, onSkip);
       if (!skipped) logoAmt = 0;
-      nextIdle = performance.now() / 1000 + 5;
+      stopAt = performance.now() / 1000 + SETTLE;
       root.style.setProperty("--intro-x", "100%");
       root.classList.add("intro-nav");
       // Leave the classes on until the navbar has finished arriving.
@@ -418,6 +449,8 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       img.onerror = () => endIntro(true);
       img.src = LOGO_SRC;
     }
+    // Without an entrance the first frame is already the finished one.
+    let settled = !intro;
 
     // ---- The page touches the surface --------------------------------------
     // Three things besides the pointer disturb the liquid: scrolling pushes it
@@ -434,6 +467,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
     let lastHoverAt = 0;
     function queueRing(clientX, clientY, strength, radius) {
       if (rings.length > 8) return;
+      wake();
       const rect = canvas.getBoundingClientRect();
       rings.push([
         ((clientX - rect.left) / rect.width) * aspect,
@@ -443,6 +477,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       ]);
     }
     function onScroll() {
+      wake();
       scrollBy += window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
     }
@@ -493,27 +528,27 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       }
     }
 
-    function runIntro(t, dt) {
+    function runIntro(t) {
       if (!intro.ready) {
         // The wordmark did not arrive in time: do not keep the visitor waiting.
-        if (t - intro.began > 1.6) endIntro(true);
+        if (t - intro.began > LOGO_WAIT) endIntro(true);
         return;
       }
       if (intro.t0 == null) intro.t0 = t;
       const e = t - intro.t0;
       const centre = [aspect / 2, LOGO_Y];
-      if (e > 0.4 && !intro.dropped) {
+      if (e > DROP_AT && !intro.dropped) {
         intro.dropped = true;
         splat(centre, centre, [1.5, 0], 0.09, 1);
       }
       // The ring from the drop opens the wordmark from the centre outward.
-      const k = Math.min(1, Math.max(0, (e - 0.4) / 0.9));
+      const k = Math.min(1, Math.max(0, (e - DROP_AT) / RISE));
       logoAmt = k * k * (3 - 2 * k);
       reveal = k * (logoWidth() / 2 + 0.3);
-      if (e > 1.9) {
+      if (e > WAVE_AT) {
         // The wave: three strokes abreast, so it is a wall the height of the
         // screen. The page is uncovered just behind its front.
-        const w = Math.min(1, (e - 1.9) / 0.8);
+        const w = Math.min(1, (e - WAVE_AT) / WAVE);
         const x = -0.25 + w * (aspect + 0.5);
         [0.2, LOGO_Y, 0.85].forEach((y, i) => {
           const at = [x - (i === 1 ? 0 : 0.06), y + 0.05 * Math.sin(w * 5 + i * 2)];
@@ -521,7 +556,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
           if (last) {
             // The push is the wave's own speed, not distance over frame time: on
             // a slow device a long frame would otherwise turn into a violent shove.
-            const push = ((aspect + 0.5) / 0.8) * 0.13;
+            const push = ((aspect + 0.5) / WAVE) * 0.13;
             splat(last, at, [push, push * 0.12 * Math.cos(w * 5 + i * 2)], 0.15, 0);
           }
           intro.last[i] = at;
@@ -560,7 +595,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       W = rect.width;
       H = rect.height;
       aspect = W / H;
-      const dpr = Math.min(window.devicePixelRatio || 1, W <= 640 ? 1.5 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       for (const t of targets.splice(0)) {
@@ -616,7 +651,7 @@ export default function LiquidGround({ className = "", style, glow = false, swee
         pointer.moved = false;
       }
       if (intro) {
-        runIntro(t, dt);
+        runIntro(t);
       } else if (logoAmt > 0) {
         // Skipped part-way: let the wordmark sink back quickly.
         logoAmt = Math.max(0, logoAmt - dt * 3.5);
@@ -627,38 +662,6 @@ export default function LiquidGround({ className = "", style, glow = false, swee
         scrollBy = 0;
       } else {
         touchSurface(dt);
-      }
-      if (intro) {
-        // The idle strokes wait too.
-      } else if (signal.current !== seenSignal) {
-        seenSignal = signal.current;
-        sweep = { k: 0, phase: Math.random() * 6.28, back: Math.random() < 0.5, last: null };
-        nextIdle = t + 8 + Math.random() * 5;
-      } else if (!sweep && t > nextIdle) {
-        // Nothing has happened for a while: one slow stroke, so the surface is
-        // alive on arrival and never sits dead.
-        sweep = { k: 0, phase: Math.random() * 6.28, back: Math.random() < 0.5, last: null };
-        nextIdle = t + 8 + Math.random() * 5;
-      }
-      if (sweep) {
-        sweep.k = Math.min(1, sweep.k + dt / 0.75);
-        const at = [
-          aspect * (0.08 + 0.86 * (sweep.back ? 1 - sweep.k : sweep.k)),
-          0.5 + 0.2 * Math.sin(sweep.k * 4.1 + sweep.phase),
-        ];
-        if (sweep.last) {
-          const fx = ((at[0] - sweep.last[0]) / dt) * 0.17;
-          const fy = ((at[1] - sweep.last[1]) / dt) * 0.17;
-          splat(sweep.last, at, [fx, fy], 0.045, 0);
-        }
-        sweep.last = at;
-        if (sweep.k >= 1) sweep = null;
-      }
-      // A small ring now and then, like a drop landing, so it is never fully still.
-      if (!intro && t > nextDrop) {
-        nextDrop = t + 1.3 + Math.random() * 1.8;
-        const at = [Math.random() * aspect, 0.1 + Math.random() * 0.8];
-        splat(at, at, [0.5, 0], 0.03 + Math.random() * 0.02, 1);
       }
 
       pass(programs.divergence, div, { uVel: vel.read.tex }, { uTexel: texel });
@@ -694,21 +697,42 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       lastTime = t;
       // Ease between the light and dark ground when the theme is switched.
       darkNow += ((isDark() ? 1 : 0) - darkNow) * Math.min(1, dt * 5);
+      if (!intro && t > stopAt) {
+        settle();
+        return;
+      }
       step(t, dt);
       show();
       raf = requestAnimationFrame(loop);
+    }
+    function settle() {
+      settled = true;
+      logoAmt = 0;
+      darkNow = isDark() ? 1 : 0;
+      for (const target of [vel.read, vel.write, drag.read, drag.write]) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+      show();
+    }
+    // Something touched the surface: run until it has been calm for a while.
+    function wake() {
+      stopAt = performance.now() / 1000 + SETTLE;
+      if (!settled) return;
+      settled = false;
+      pointer.seen = false;
+      play();
     }
     function play() {
       cancelAnimationFrame(raf);
       // A tab put in the background mid-entrance comes back to the page itself.
       if (intro && document.hidden) endIntro(true);
-      if (reduced || !visible || document.hidden || !vel) return;
+      if (settled || document.hidden || !vel) return;
       lastTime = performance.now() / 1000;
-      nextDrop = lastTime + 1.2;
-      nextIdle = lastTime + 0.5;
       raf = requestAnimationFrame(loop);
     }
     function onPointer(ev) {
+      wake();
       const rect = canvas.getBoundingClientRect();
       const x = ((ev.clientX - rect.left) / rect.width) * aspect;
       const y = 1 - (ev.clientY - rect.top) / rect.height;
@@ -722,24 +746,19 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       pointer.moved = true;
     }
 
-    // With the loop stopped (reduced motion, hidden tab) a theme switch still
-    // has to repaint the ground, once.
+    // With the loop stopped a theme switch still has to repaint the ground, once.
     const themeWatch = new MutationObserver(() => {
-      if (reduced || !visible || document.hidden) {
-        darkNow = isDark() ? 1 : 0;
-        if (drag) show();
+      const dark = isDark() ? 1 : 0;
+      if (settled && drag && dark !== darkNow) {
+        darkNow = dark;
+        show();
       }
     });
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      play();
-    });
-    io.observe(canvas);
     document.addEventListener("visibilitychange", play);
-    if (!reduced) {
+    if (lively) {
       window.addEventListener("pointermove", onPointer, { passive: true });
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("liquid:ring", onRing);
@@ -756,7 +775,6 @@ export default function LiquidGround({ className = "", style, glow = false, swee
       gl.deleteTexture(logoTex);
       cancelAnimationFrame(raf);
       ro.disconnect();
-      io.disconnect();
       themeWatch.disconnect();
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("pointermove", onPointer);

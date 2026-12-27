@@ -23,8 +23,21 @@ const siteDescription = "Software development agency specializing in AI document
 
 const themeScript =
   "try{var d=document.documentElement;if(localStorage.getItem('theme')==='light')d.classList.remove('dark');" +
-  // The entrance plays on every page load, never under reduced motion.
-  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)d.classList.add('intro')}catch(e){}";
+  // The entrance plays once per visit (per tab), and never with reduced motion,
+  // data saver, a slow connection or a low-memory phone, nor without a
+  // graphics chip (WebGL on the processor would freeze the page). The wordmark
+  // is requested here so it is ready when React starts.
+  "var n=navigator,c=n.connection||{},s=sessionStorage;" +
+  "if(!s.getItem('serviwo.intro')&&!document.hidden" +
+  "&&!matchMedia('(prefers-reduced-motion: reduce)').matches" +
+  "&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')" +
+  "&&!(n.deviceMemory<=4&&matchMedia('(max-width: 768px)').matches)){" +
+  "s.setItem('serviwo.intro','1');" +
+  "var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true})," +
+  "x=g&&g.getExtension('WEBGL_debug_renderer_info'),l=g&&g.getExtension('WEBGL_lose_context');" +
+  "if(g&&!/swiftshader|llvmpipe|software/i.test(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'')){" +
+  "d.classList.add('intro');new Image().src='/serviwo-logo.png'}" +
+  "l&&l.loseContext()}}catch(e){}";
 
 export const viewport: Viewport = {
   width: "device-width",
